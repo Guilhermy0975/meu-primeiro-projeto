@@ -396,17 +396,17 @@ atualizar();
 
 // Tela de escolha
 const ELENCO = [
-  { id: 'grupo', nome: 'Grupos', papel: 'Bot para grupos e comunidades', cor: '#C89D54', rosto: [.526, .134],
-    fala: 'Recebo quem chega, mando figurinha e cuido do menu.', hab: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'],
-    botao: 'Escolher Grupos', marcar: { uso: 'Grupo', funcoes: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'] } },
+  { id: 'grupo', nome: 'Níquel', papel: 'Bot para grupos e comunidades', cor: '#C89D54', rosto: [.526, .134],
+    fala: 'Eu sou a Níquel! Recebo quem chega, mando figurinha e cuido do menu.', hab: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'],
+    botao: 'Escolher Níquel', marcar: { uso: 'Grupo', funcoes: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'] } },
   { id: 'atomic', nome: 'Atomic', papel: 'ZIP Personalizado', cor: '#D9605A', rosto: [.49, .172],
     fala: 'Me diga o que o seu grupo precisa. Eu monto do zero.', hab: ['Funções escolhidas por você', 'Nome, menu e textos próprios', 'Prazo e valor fechados antes'],
     botao: 'Escolher Atomic', marcar: { base: 'Não tenho' } },
-  { id: 'azul', nome: 'Atendimento', papel: 'Bot para responder clientes', cor: '#6FA8DC', rosto: [.515, .192],
-    fala: 'Oi! Eu respondo seus clientes enquanto você faz outra coisa.', hab: ['Boas-vindas', 'Menu', 'Catálogo'],
-    botao: 'Escolher Atendimento', marcar: { uso: 'Atendimento', funcoes: ['Boas-vindas', 'Menu', 'Catálogo'] } },
-  { id: 'ametista', nome: 'Manutenção', papel: 'Conserto e ajuste de bot', cor: '#A98BD6', rosto: [.536, .129],
-    fala: 'Traga o bot quebrado. Primeiro eu analiso, depois digo o preço.', hab: ['Análise antes do preço', 'ZIP corrigido e lista do que mudou', 'Aviso se não valer o conserto'],
+  { id: 'azul', nome: 'Nova', papel: 'Bot para responder clientes', cor: '#6FA8DC', rosto: [.515, .192],
+    fala: 'Oi, eu sou a Nova! Respondo seus clientes enquanto você faz outra coisa.', hab: ['Boas-vindas', 'Menu', 'Catálogo'],
+    botao: 'Escolher Nova', marcar: { uso: 'Atendimento', funcoes: ['Boas-vindas', 'Menu', 'Catálogo'] } },
+  { id: 'ametista', nome: 'Ítria', papel: 'Conserto e ajuste de bot', cor: '#A98BD6', rosto: [.536, .129],
+    fala: 'Sou a Ítria. Traga o bot quebrado: primeiro eu analiso, depois digo o preço.', hab: ['Análise antes do preço', 'ZIP corrigido e lista do que mudou', 'Aviso se não valer o conserto'],
     botao: 'Enviar meu caso', zap: 'Olá! Já tenho um bot e preciso de manutenção. O que acontece: ' }
 ];
 (() => {
@@ -589,7 +589,7 @@ const ELENCO = [
   ELENCO.forEach((p, i) => {
     const b = el('button'), im = el('img');
     b.type = 'button'; b.setAttribute('aria-label', p.nome);
-    im.src = 'arquivos/r-' + p.id + '.webp'; im.alt = ''; im.width = im.height = 72;
+    b.title = p.nome + ': ' + p.papel; im.src = 'arquivos/r-' + p.id + '.webp'; im.alt = ''; im.width = im.height = 72;
     b.append(im); b.onclick = () => escolher(i, true);
     $('#elenco').append(b);
   });
