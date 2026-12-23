@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atomic Vendas | Bots de WhatsApp em ZIP</title>
+<meta name="description" content="Bots de WhatsApp entregues em ZIP, com código aberto. Escolha uma base pronta ou encomende a sua com a Guizh Bots.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0C0E">
+<meta property="og:title" content="Atomic Vendas | Bots de WhatsApp em ZIP">
+<meta property="og:description" content="Escolha uma base pronta ou encomende a sua. O arquivo é seu.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0C0E'/%3E%3Cg fill='none' stroke='%23C89D54' stroke-width='1.8'%3E%3Cellipse cx='16' cy='16' rx='5' ry='13'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='13' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='13' transform='rotate(120 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Newsreader;src:url(arquivos/newsreader.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(arquivos/archivo.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(arquivos/archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(arquivos/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--fundo:#0B0C0E;--grafite:#14161A;--linha:#2A2C31;--campo:#6E6A62;--marfim:#F3F1EC;--cinza:#A29E96;--latao:#C89D54;--vermelho:#B93838;
+  --serifa:Newsreader,Georgia,serif;--texto:Archivo,system-ui,sans-serif;--mono:"Plex Mono",Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:84px;color-scheme:dark}
+body{background:var(--fundo);color:var(--marfim);font:400 17px/1.6 var(--texto);-webkit-text-size-adjust:100%}
+a{color:var(--latao);text-underline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--latao);outline-offset:3px}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--marfim);color:var(--fundo);padding:10px 16px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serifa);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.12;letter-spacing:-.012em}
+h3{font-size:26px;line-height:1.2}
+p{max-width:62ch}
+.suave{color:var(--cinza)}
+.mono{font-family:var(--mono);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1px solid var(--latao);border-radius:2px;font:600 16px/1.2 var(--texto);text-decoration:none;color:var(--latao);background:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s;text-align:center}
+.btn:hover{border-color:var(--marfim);color:var(--marfim)}
+.btn.cheio{background:var(--latao);color:var(--fundo)}
+.btn.cheio:hover{background:var(--marfim);border-color:var(--marfim);color:var(--fundo)}
+/* topo */
+header{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid var(--latao)}
+.topo{display:flex;align-items:center;gap:28px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;font:400 23px/1 var(--serifa);color:var(--marfim);text-decoration:none;white-space:nowrap}
+.marca svg{width:26px;height:26px;flex:none}
+nav{margin-left:auto;display:flex;gap:26px}
+nav a{color:var(--marfim);text-decoration:none;font-size:15px;padding:12px 0}
+nav a:hover{color:var(--latao)}
+.topo .btn{min-height:44px;padding:8px 18px;font-size:15px}
+.menu{display:none;margin-left:auto;background:none;border:0;color:var(--marfim);font:400 16px var(--texto);min-height:44px;padding:0 6px;cursor:pointer}
+.curto{display:none}
+/* tela de escolha */
+.palco{overflow:hidden;border-bottom:1px solid var(--linha);--cor:#D9605A}
+.grade{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,280px);grid-template-rows:1fr auto;gap:0 20px;min-height:min(calc(100vh - 65px),820px);padding-top:28px;padding-bottom:24px}
+.abre{align-self:center}
+.abre h1{font-size:clamp(34px,3.5vw,46px);line-height:1.08}
+.abre p{font-size:19px;line-height:1.5;margin-top:18px}
+.cena{position:relative;min-height:480px;cursor:pointer;touch-action:pan-y}
+.cena canvas{position:absolute;inset:0;width:100%;height:100%}
+.bonecos img{position:absolute;left:0;top:0;transform-origin:50% 100%;max-width:none;transition:transform .35s,opacity .35s,filter .35s}
+.atomo,.piso{position:absolute;left:0;top:0;color:var(--cor);transition:transform .35s}
+.atomo{opacity:.5}
+.elenco{grid-column:2;display:flex;justify-content:center;gap:10px;padding-top:16px}
+.elenco button{width:74px;height:74px;padding:0;background:var(--grafite);border:1px solid var(--campo);border-radius:2px;cursor:pointer;overflow:hidden;transition:border-color .15s}
+.elenco img{width:100%;height:100%;opacity:.55;transition:opacity .15s}
+.elenco button:hover img,.elenco [aria-pressed=true] img{opacity:1}
+.elenco [aria-pressed=true]{border-color:var(--latao);box-shadow:inset 0 0 0 1px var(--latao)}
+.ficha{align-self:center;grid-column:3;grid-row:1}
+.ficha h2{font-size:42px}
+.papel{color:var(--latao);font-weight:600;margin-top:4px}
+.fala{margin:18px 0;padding:16px 18px;border:1px solid var(--latao);background:var(--grafite);min-height:112px}
+.ficha li{padding:9px 0;border-top:1px solid var(--linha);font-size:16px}
+.ficha .btn{width:100%;margin-top:18px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.faixa{padding:88px 0}
+.faixa.g{background:var(--grafite)}
+.dois{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,88px)}
+.dois p{margin-top:20px}
+/* sobre */
+.confere h3{margin-bottom:14px}
+.confere li{padding:14px 0;border-top:1px solid var(--linha)}
+.confere li:last-child{border-bottom:1px solid var(--linha)}
+/* espaco+ */
+.cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.cab p{margin-top:14px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filtros[hidden]{display:none}
+.filtros button{min-height:44px;padding:0 16px;background:none;border:1px solid var(--campo);border-radius:2px;color:var(--marfim);font:400 15px var(--texto);cursor:pointer}
+.filtros button[aria-pressed=true]{border-color:var(--latao);color:var(--latao)}
+.vazio{border:1px solid var(--linha);padding:clamp(28px,5vw,60px);display:grid;gap:14px}
+.vazio .acoes{margin-top:14px}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.modelo{border:1px solid var(--linha);background:var(--fundo);display:flex;flex-direction:column;min-width:0}
+.modelo:first-child{grid-column:1/-1;flex-direction:row}
+.modelo:first-child .capa{width:46%;flex:none;aspect-ratio:auto;min-height:300px}
+.capa{aspect-ratio:4/3;background:var(--grafite);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--linha)}
+.modelo:first-child .capa{border-bottom:0;border-right:1px solid var(--linha)}
+.capa img{width:100%;height:100%;object-fit:cover}
+.capa span{padding:20px;color:var(--latao);overflow-wrap:anywhere;text-align:center}
+.info{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.info .btn{margin-top:auto;align-self:start}
+.info .novo{align-self:start;background:var(--vermelho);color:var(--marfim);font-size:14px;line-height:1;padding:6px 9px}
+.info .preco{font:400 26px/1.2 var(--serifa);color:var(--latao)}
+/* pacotes */
+.pacote{display:grid;grid-template-columns:4fr 5fr 3fr;gap:32px;padding:36px 0;border-top:1px solid var(--linha);align-items:start}
+.pacote:last-child{border-bottom:1px solid var(--linha)}
+.pacotes{margin-top:40px}
+.pacote .valor{color:var(--latao);margin-top:8px}
+.pacote ul{margin-top:12px;color:var(--cinza)}
+.pacote li{padding-left:20px;position:relative}
+.pacote li::before{content:"";position:absolute;left:0;top:.78em;width:9px;height:1px;background:var(--latao)}
+.pacote .btn{justify-self:end;width:100%;max-width:270px}
+/* ganhos */
+.ganhos{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,6vw,88px);margin-top:40px}
+.ganhos p{margin-top:8px;color:var(--cinza)}
+/* objecoes */
+.qr{margin-top:36px}
+.qr div{display:grid;grid-template-columns:5fr 7fr;gap:12px clamp(32px,6vw,88px);padding:26px 0;border-top:1px solid var(--linha)}
+.qr dt{font:400 23px/1.25 var(--serifa)}
+.qr dd{color:var(--cinza);max-width:62ch}
+/* pedido */
+.pedido .olhos{width:100%;max-width:460px;border:1px solid var(--latao);margin-top:34px}
+fieldset{border:0;margin-bottom:28px;min-width:0}
+legend,.rot{font-weight:600;margin-bottom:10px;display:block;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ops span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--campo);border-radius:2px;font-size:16px}
+.ops input:checked+span{border-color:var(--latao);background:var(--latao);color:var(--fundo)}
+.ops input:focus-visible+span{outline:2px solid var(--latao);outline-offset:3px}
+input[type=text]{width:100%;min-height:48px;margin-top:10px;padding:10px 14px;background:var(--fundo);border:1px solid var(--campo);border-radius:2px;color:var(--marfim);font:400 16px var(--texto)}
+input::placeholder{color:var(--cinza);opacity:1}
+.previa{background:var(--fundo);border-left:2px solid var(--latao);padding:16px 18px;white-space:pre-line;overflow-wrap:anywhere;margin-bottom:22px}
+.nota{font-size:15px;margin-top:14px;color:var(--cinza)}
+/* faq */
+details{border-top:1px solid var(--linha)}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;padding:20px 40px 20px 0;font-weight:600;position:relative;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 26px/1.3 var(--serifa);color:var(--latao)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 22px 0;margin:0!important;color:var(--cinza)}
+footer{border-top:1px solid var(--linha);padding:32px 0;font-size:15px;color:var(--cinza)}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer a{padding:10px 0}
+footer span:last-child{margin-left:auto}
+@media(max-width:960px){
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--fundo);border-bottom:1px solid var(--latao);flex-direction:column;gap:0;padding:8px 20px 16px}
+  nav.aberto{display:flex}
+  nav a{padding:14px 0;font-size:17px}
+  .menu{display:block}.topo{gap:12px}
+  .longo{display:none}.curto{display:inline}
+}
+@media(max-width:960px){
+  .grade{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding-top:22px;padding-bottom:44px}
+  .abre h1{font-size:clamp(28px,7.6vw,44px)}
+  .abre p{margin-top:8px;font-size:17px}
+  .cena{min-height:0;height:min(46vh,520px);margin:0 -20px}
+  .elenco,.ficha{grid-column:1;grid-row:auto}
+  .ficha{display:flex;flex-direction:column;margin-top:16px;width:100%;max-width:560px;justify-self:center}
+  .ficha h2{font-size:34px}
+  .fala{min-height:86px;margin:12px 0}
+  .ficha .btn{order:1;margin:0 0 16px}.ficha ul{order:2}
+}
+@media(max-width:780px){
+  body{font-size:16px}
+  .dois,.ganhos,.lista,.pacote,.qr div{grid-template-columns:1fr}
+  .faixa{padding:64px 0}
+  .pacote{gap:20px}.pacote .btn{justify-self:start;max-width:none}
+  .vazio .btn{width:100%}
+  .modelo:first-child{flex-direction:column}
+  .modelo:first-child .capa{width:100%;min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--linha)}
+  .ganhos{gap:28px}
+  footer span:last-child{margin-left:0}
+}
+@media(max-width:380px){.marca svg{display:none}.topo .btn{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <div class="w topo">
+    <a class="marca" href="#conteudo"><svg viewBox="0 0 32 32" fill="none" stroke="#C89D54" stroke-width="1.6" aria-hidden="true"><ellipse cx="16" cy="16" rx="5" ry="14"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(120 16 16)"/></svg>Atomic Vendas</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Principal">
+      <a href="#espaco">Espaço+</a><a href="#pacotes">Pacotes</a><a href="#pedir">Como pedir</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn cheio" href="#pedir"><span class="longo">Peça o seu ZIP personalizado</span><span class="curto">Pedir ZIP</span></a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="palco" id="escolha" aria-label="Escolha seu personagem">
+    <div class="w grade">
+      <div class="abre">
+        <h1>Seu bot de WhatsApp, entregue em ZIP. O arquivo é seu.</h1>
+        <p>Escolha quem vai cuidar do seu pedido.</p>
+      </div>
+      <div class="cena" id="cena">
+        <svg class="atomo" id="atomo" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true"><ellipse cx="200" cy="200" rx="70" ry="192"/><ellipse cx="200" cy="200" rx="70" ry="192" transform="rotate(60 200 200)"/><ellipse cx="200" cy="200" rx="70" ry="192" transform="rotate(120 200 200)"/></svg>
+        <svg class="piso" id="piso" viewBox="0 0 400 80" fill="none" aria-hidden="true"><ellipse cx="200" cy="40" rx="196" ry="37" fill="#14161A" stroke="#C89D54"/><ellipse cx="200" cy="40" rx="160" ry="29" stroke="currentColor"/></svg>
+        <canvas id="tela" aria-hidden="true"></canvas>
+        <div class="bonecos" id="bonecos" aria-hidden="true"></div>
+      </div>
+      <div class="elenco" id="elenco" role="group" aria-label="Personagens"></div>
+      <div class="ficha">
+        <h2 id="fnome">Atomic</h2>
+        <p class="papel" id="fpapel">ZIP Personalizado</p>
+        <p class="fala" id="fala"><span class="so-leitor" id="falatoda"></span><span id="falaletras" aria-hidden="true">Me diga o que o seu grupo precisa. Eu monto do zero.</span></p>
+        <ul id="fhab"></ul>
+        <a class="btn cheio" id="fbtn" href="#pedir">Escolher Atomic</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa g" id="sobre">
+    <div class="w dois">
+      <div>
+        <h2>Quem monta é quem responde.</h2>
+        <p>A Guizh Bots desenvolve o Atomic Bot e as bases vendidas aqui. Quando algo quebra, você fala com quem escreveu o código.</p>
+      </div>
+      <div class="confere">
+        <h3>O que conferimos antes de enviar</h3>
+        <ul>
+          <li>O bot inicia do zero, em pasta limpa</li>
+          <li>Cada comando do menu responde</li>
+          <li>As configurações ficam em um arquivo só</li>
+          <li>O <span class="mono">LEIA-ME.txt</span> explica instalação e início</li>
+          <li>Nenhuma senha ou sessão de teste vai junto</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa" id="espaco">
+    <div class="w">
+      <div class="cab"><div><h2>Espaço+</h2><p class="suave">Modelos publicados pela Guizh Bots. Cada um mostra o que faz, a versão e o que vem no ZIP.</p></div></div>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar modelos" hidden></div>
+      <div id="modelos">
+        <div class="vazio">
+          <h3>Nenhum modelo publicado ainda.</h3>
+          <p class="suave">Os próximos saem primeiro no canal. Se você já sabe o que quer, dá para encomendar agora.</p>
+          <div class="acoes"><a class="btn" href="#pedir">Encomendar um ZIP</a><a class="btn" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa g" id="pacotes">
+    <div class="w">
+      <h2>Três formas de comprar.</h2>
+      <div class="pacotes">
+        <article class="pacote">
+          <div><h3>ZIP Personalizado</h3><p class="valor">Sob orçamento</p></div>
+          <div><p>Você descreve o grupo e as funções. Nós montamos a base, o menu e a identidade.</p>
+            <ul><li>Funções escolhidas por você</li><li>Nome, menu e textos próprios</li><li>Prazo e valor fechados antes de começar</li></ul></div>
+          <a class="btn" href="#pedir">Pedir personalizado</a>
+        </article>
+        <article class="pacote">
+          <div><h3>Base Pronta</h3><p class="valor">A partir de R$ 49</p></div>
+          <div><p>Um modelo do Espaço+, testado e pronto para configurar.</p>
+            <ul><li>Entrega em até 24 horas</li><li>Guia de instalação no ZIP</li><li>7 dias de suporte</li></ul></div>
+          <a class="btn" href="#espaco">Ver bases prontas</a>
+        </article>
+        <article class="pacote">
+          <div><h3>Manutenção e ajuste</h3><p class="valor">Sob orçamento</p></div>
+          <div><p>Para quem já tem um bot que quebrou, ficou velho ou precisa de uma função nova.</p>
+            <ul><li>Analisamos o código antes de dar preço</li><li>Você recebe o ZIP corrigido e a lista do que mudou</li><li>Se não valer o conserto, avisamos</li></ul></div>
+          <a class="btn" href="https://wa.me/559884699461?text=Ol%C3%A1!%20J%C3%A1%20tenho%20um%20bot%20e%20preciso%20de%20manuten%C3%A7%C3%A3o.%20O%20que%20acontece%3A%20" target="_blank" rel="noopener">Enviar meu caso</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="w">
+      <h2>O que muda quando o arquivo é seu.</h2>
+      <div class="ganhos">
+        <div><h3>Troque de hospedagem quando quiser.</h3><p>A pasta vai com você.</p></div>
+        <div><h3>Mude o menu sem abrir chamado.</h3><p>Os textos ficam em um arquivo de configuração.</p></div>
+        <div><h3>Guarde uma cópia.</h3><p>Se um ajuste der errado, volte para a versão anterior.</p></div>
+        <div><h3>Contrate outro programador, se precisar.</h3><p>O código abre em qualquer editor.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa g">
+    <div class="w">
+      <h2>Antes de pagar, confira.</h2>
+      <dl class="qr">
+        <div><dt>Vai rodar no meu computador ou hospedagem?</dt><dd>Os requisitos aparecem em cada modelo. Na encomenda, conferimos seu ambiente antes do orçamento.</dd></div>
+        <div><dt>E quando o WhatsApp mudar?</dt><dd>Mudanças no aplicativo podem quebrar funções. Dentro do prazo de suporte, corrigimos. Depois, vira manutenção com preço combinado.</dd></div>
+        <div><dt>O ZIP é meu mesmo?</dt><dd>É. Você recebe o código aberto e pode editar. A revenda segue o que estiver escrito no seu pedido.</dd></div>
+        <div><dt>Quanto demora?</dt><dd>Base Pronta sai em até 24 horas. O personalizado recebe data no orçamento.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="faixa pedido" id="pedir">
+    <div class="w dois">
+      <div>
+        <h2>Peça o seu ZIP personalizado.</h2>
+        <p>Responda cinco perguntas. O pedido abre no WhatsApp já escrito, e você revisa antes de enviar.</p>
+        <p class="suave">Ainda decidindo? <a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Siga o canal da Guizh Bots</a> para ver modelos novos.</p>
+        <img class="olhos" src="arquivos/atomic-olhos.webp" width="460" height="170" loading="lazy" alt="">
+      </div>
+      <form id="form">
+        <fieldset><legend>Para que é o bot?</legend><div class="ops" data-ops="uso" data-tipo="radio">Grupo|Vendas|Atendimento|Outro</div></fieldset>
+        <fieldset><legend>Quais funções são obrigatórias?</legend><div class="ops" data-ops="funcoes" data-tipo="checkbox">Boas-vindas|Menu|Figurinhas|Moderação|Sorteio|Catálogo</div>
+          <input type="text" name="outras" maxlength="200" aria-label="Outras funções" placeholder="Outras funções"></fieldset>
+        <fieldset><legend>Já tem uma base?</legend><div class="ops" data-ops="base" data-tipo="radio">Não tenho|Já tenho|Quero um modelo do Espaço+</div></fieldset>
+        <fieldset><legend>Onde vai rodar?</legend><div class="ops" data-ops="onde" data-tipo="radio">Computador|Celular|Servidor|Não sei</div></fieldset>
+        <fieldset><legend>Para quando?</legend><div class="ops" data-ops="prazo" data-tipo="radio">Sem pressa|Esta semana|Tenho uma data</div>
+          <input type="text" name="data" id="data" maxlength="40" aria-label="Qual data?" placeholder="Qual data?" hidden></fieldset>
+        <span class="rot">Sua mensagem</span>
+        <p class="previa" id="previa"></p>
+        <a class="btn cheio" id="enviar" href="https://wa.me/559884699461?text=Ol%C3%A1!%20Quero%20um%20ZIP%20personalizado." target="_blank" rel="noopener">Abrir pedido no WhatsApp</a>
+        <p class="nota">Enviar o pedido não gera cobrança.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="faixa g" id="duvidas">
+    <div class="w dois">
+      <h2>Dúvidas</h2>
+      <div>
+        <details><summary>Preciso saber programar?</summary><p>Para instalar, não: o guia mostra cada passo. Para mudar funções, ajuda saber o básico.</p></details>
+        <details><summary>O que vem no ZIP?</summary><p>O código do bot, o arquivo de configuração e o guia de instalação.</p></details>
+        <details><summary>Meu número pode ser bloqueado?</summary><p>Pode. O WhatsApp restringe automação não oficial e envio em massa. Use um número separado e não dispare mensagens para quem não pediu.</p></details>
+        <details><summary>O bot fica ligado sozinho?</summary><p>Enquanto o computador ou servidor estiver ligado e conectado. A hospedagem não está inclusa, salvo se constar no orçamento.</p></details>
+        <details><summary>Posso revender?</summary><p>Só com a revenda escrita no pedido. Avise antes de comprar.</p></details>
+        <details><summary>Como recebo?</summary><p>Pelo WhatsApp, em um link ou arquivo ZIP, depois da confirmação do pagamento.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="w">
+  <span>Atomic Vendas, uma loja da Guizh Bots.</span>
+  <a href="https://wa.me/559884699461" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Canal</a>
+  <span>Sem vínculo com o WhatsApp ou a Meta.</span>
+</div></footer>
+
+<script src="modelos.js"></script>
+<script>
+const ZAP = 'https://wa.me/559884699461?text=';
+const $ = s => document.querySelector(s);
+function el(tag, classe, texto) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto) e.textContent = texto;
+  return e;
+}
+
+// Menu do celular
+const nav = $('#nav'), botaoMenu = $('.menu');
+function menu(aberto) {
+  nav.classList.toggle('aberto', aberto);
+  botaoMenu.setAttribute('aria-expanded', aberto);
+  botaoMenu.textContent = aberto ? 'Fechar' : 'Menu';
+}
+botaoMenu.onclick = () => menu(!nav.classList.contains('aberto'));
+nav.onclick = e => { if (e.target.closest('a')) menu(false); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+
+// Pedido
+const form = $('#form');
+let modeloEscolhido = '';
+document.querySelectorAll('[data-ops]').forEach(caixa => {
+  const opcoes = caixa.textContent.split('|');
+  caixa.textContent = '';
+  opcoes.forEach(o => {
+    const l = el('label'), i = el('input');
+    i.type = caixa.dataset.tipo; i.name = caixa.dataset.ops; i.value = o;
+    l.append(i, el('span', '', o));
+    caixa.append(l);
+  });
+});
+function atualizar() {
+  const d = new FormData(form), v = n => d.get(n) || 'a combinar';
+  const temData = d.get('prazo') === 'Tenho uma data';
+  $('#data').hidden = !temData;
+  const funcoes = [...d.getAll('funcoes'), (d.get('outras') || '').trim()].filter(Boolean).join(', ');
+  const base = modeloEscolhido && d.get('base') === 'Quero um modelo do Espaço+' ? modeloEscolhido + ' (Espaço+)' : v('base');
+  const texto = ['Olá! Quero um ZIP personalizado.', 'Uso: ' + v('uso'), 'Funções: ' + (funcoes || 'a combinar'),
+    'Base: ' + base, 'Vai rodar em: ' + v('onde'),
+    'Prazo: ' + (temData ? (d.get('data').trim() || 'tenho uma data') : v('prazo'))].join('\n');
+  $('#previa').textContent = texto;
+  $('#enviar').href = ZAP + encodeURIComponent(texto);
+}
+form.addEventListener('input', atualizar);
+form.addEventListener('submit', e => { e.preventDefault(); $('#enviar').click(); });
+atualizar();
+
+// Tela de escolha
+const ELENCO = [
+  { id: 'grupo', nome: 'Grupos', papel: 'Bot para grupos e comunidades', cor: '#C89D54', rosto: [.526, .134],
+    fala: 'Recebo quem chega, mando figurinha e cuido do menu.', hab: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'],
+    botao: 'Escolher Grupos', marcar: { uso: 'Grupo', funcoes: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'] } },
+  { id: 'atomic', nome: 'Atomic', papel: 'ZIP Personalizado', cor: '#D9605A', rosto: [.49, .172],
+    fala: 'Me diga o que o seu grupo precisa. Eu monto do zero.', hab: ['Funções escolhidas por você', 'Nome, menu e textos próprios', 'Prazo e valor fechados antes'],
+    botao: 'Escolher Atomic', marcar: { base: 'Não tenho' } },
+  { id: 'azul', nome: 'Atendimento', papel: 'Bot para responder clientes', cor: '#6FA8DC', rosto: [.515, .192],
+    fala: 'Oi! Eu respondo seus clientes enquanto você faz outra coisa.', hab: ['Boas-vindas', 'Menu', 'Catálogo'],
+    botao: 'Escolher Atendimento', marcar: { uso: 'Atendimento', funcoes: ['Boas-vindas', 'Menu', 'Catálogo'] } },
+  { id: 'ametista', nome: 'Manutenção', papel: 'Conserto e ajuste de bot', cor: '#A98BD6', rosto: [.536, .129],
+    fala: 'Traga o bot quebrado. Primeiro eu analiso, depois digo o preço.', hab: ['Análise antes do preço', 'ZIP corrigido e lista do que mudou', 'Aviso se não valer o conserto'],
+    botao: 'Enviar meu caso', zap: 'Olá! Já tenho um bot e preciso de manutenção. O que acontece: ' }
+];
+(() => {
+  const PROP = 349 / 900, cena = $('#cena'), tela = $('#tela'), palco = $('#escolha');
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let sel = 1, L = 0, A = 0, gl = null, relogio = 0, digitando = 0, visivel = true, rodando = false, ultimo = 0;
+  const bonecos = ELENCO.map(p => {
+    const img = new Image();
+    img.src = 'arquivos/p-' + p.id + '.webp'; img.alt = '';
+    return { p, img, x: 0, e: 0, luz: 0, op: 0, pose: 9, tex: null };
+  });
+
+  // Onde cada personagem fica
+  function alvo(i) {
+    const n = ELENCO.length, perto = i === sel;
+    if (L >= 560) return { x: L * [.13, .38, .63, .88][i], e: perto ? 1 : .8, luz: perto ? 1 : .62, op: 1 };
+    const d = (i - sel + n) % n;
+    return [{ x: L * .5, e: 1, luz: 1, op: 1 }, { x: L * .84, e: .78, luz: .6, op: 1 }, { x: L * .5, e: .6, luz: .2, op: 0 }, { x: L * .16, e: .78, luz: .6, op: 1 }][d];
+  }
+  const altura = () => Math.min(A * .93, L >= 560 ? L * .36 / PROP : L * 1.3);
+  const chao = () => A - Math.max(14, A * .035);
+
+  function cenario() {
+    const a = alvo(sel), h = altura(), lp = h * .56, la = h * .82;
+    const piso = $('#piso'), atomo = $('#atomo');
+    piso.style.width = lp + 'px';
+    piso.style.transform = `translate(${a.x - lp / 2}px,${chao() - lp * .1 - h * .012}px)`;
+    atomo.style.width = la + 'px';
+    atomo.style.transform = `translate(${a.x - la / 2}px,${chao() - h * .98}px)`;
+  }
+
+  // Desenho com WebGL: respiração, balanço e virada do rosto
+  const VS = 'attribute vec2 p;uniform vec4 r;uniform vec2 t;varying vec2 v;void main(){v=p;vec2 q=(r.xy+p*r.zw)/t*2.-1.;gl_Position=vec4(q.x,-q.y,0.,1.);}';
+  const FS = `precision mediump float;varying vec2 v;uniform sampler2D s;uniform vec2 rosto;uniform float resp,bal,olha,inc,luz,op;
+    void main(){
+      vec2 u=(v-vec2(.1,.0))/vec2(.8,1.);
+      float alto=1.-u.y;
+      u.x-=bal*alto*alto;
+      float torso=smoothstep(.62,.24,u.y);
+      u.y+=resp*torso;
+      float larg=(u.x-.5)*smoothstep(.5,.3,u.y)*smoothstep(.12,.3,u.y);
+      u.x-=larg*resp*2.2;
+      float cab=smoothstep(rosto.y+.13,rosto.y+.03,u.y);
+      u.x-=inc*cab*(rosto.y+.13-u.y);
+      vec2 d=(u-rosto)/vec2(.25,.1);
+      float k=max(0.,1.-dot(d,d));
+      u.x-=olha*k*k;
+      if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)discard;
+      vec4 c=texture2D(s,u);
+      gl_FragColor=vec4(c.rgb*luz,c.a)*op;
+    }`;
+  const U = {};
+  function ligar() {
+    const o = { alpha: true, premultipliedAlpha: true, antialias: false, failIfMajorPerformanceCaveat: true };
+    const g = tela.getContext('webgl', o);
+    if (!g) return null;
+    const prog = g.createProgram();
+    for (const [tipo, src] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, FS]]) {
+      const sh = g.createShader(tipo); g.shaderSource(sh, src); g.compileShader(sh); g.attachShader(prog, sh);
+    }
+    g.linkProgram(prog);
+    if (!g.getProgramParameter(prog, g.LINK_STATUS)) return null;
+    g.useProgram(prog);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW);
+    const loc = g.getAttribLocation(prog, 'p');
+    g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    ['r', 't', 'rosto', 'resp', 'bal', 'olha', 'inc', 'luz', 'op'].forEach(n => U[n] = g.getUniformLocation(prog, n));
+    g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+    g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    return g;
+  }
+  function textura(b) {
+    b.tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, b.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b.img);
+    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  }
+  // Olha para um lado, volta, olha para o outro
+  function olhar(t, i) {
+    const c = (t + i * 1.7) % 9, s = (a, b) => { const k = Math.min(Math.max((c - a) / (b - a), 0), 1); return k * k * (3 - 2 * k); };
+    return s(1, 1.7) * -1 + s(3.2, 4.2) * 2 - s(5.8, 6.5);
+  }
+  function desenhar(dt) {
+    const h0 = altura(), y0 = chao(), dpr = tela.width / L;
+    gl.viewport(0, 0, tela.width, tela.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.t, L, A);
+    const k = parado ? 1 : 1 - Math.exp(-dt * 9);
+    const ordem = bonecos.map((b, i) => i).sort((a, b) => (a === sel) - (b === sel) || bonecos[a].e - bonecos[b].e);
+    for (const i of ordem) {
+      const b = bonecos[i], a = alvo(i);
+      for (const n of ['x', 'e', 'luz', 'op']) b[n] += (a[n] - b[n]) * k;
+      b.pose += dt;
+      if (!b.tex || b.op < .01) continue;
+      const t = parado ? 0 : relogio, vivo = i === sel ? 1 : .6;
+      // pose: abaixa, pula e assenta
+      let pulo = 0, amassa = 0;
+      if (b.pose < .7 && !parado) {
+        const q = b.pose;
+        if (q < .12) amassa = q / .12;
+        else if (q < .5) { const j = (q - .12) / .38; pulo = 4 * j * (1 - j); amassa = -.5 * pulo; }
+        else amassa = Math.sin((q - .5) / .2 * Math.PI) * .7;
+      }
+      const h = h0 * b.e * (1 - amassa * .045), w = h0 * b.e * PROP * (1 + amassa * .035) / .8;
+      gl.uniform4f(U.r, b.x - w / 2, y0 - h - pulo * h0 * .06, w, h);
+      gl.uniform2f(U.rosto, b.p.rosto[0], b.p.rosto[1]);
+      gl.uniform1f(U.resp, parado ? 0 : (.5 + .5 * Math.sin(t * 2.1 + i * 1.3)) * .0065);
+      gl.uniform1f(U.bal, parado ? 0 : Math.sin(t * .9 + i * 2) * .016 * vivo);
+      const o = parado ? 0 : olhar(t, i);
+      gl.uniform1f(U.olha, o * .05);
+      gl.uniform1f(U.inc, o * .22);
+      gl.uniform1f(U.luz, b.luz); gl.uniform1f(U.op, b.op);
+      gl.bindTexture(gl.TEXTURE_2D, b.tex);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+  }
+  // Sem placa de vídeo compatível: imagens comuns
+  function simples() {
+    const h = altura();
+    bonecos.forEach((b, i) => {
+      const a = alvo(i), w = h * PROP;
+      b.img.style.width = w + 'px'; b.img.style.height = h + 'px';
+      b.img.style.transform = `translate(${a.x - w / 2}px,${chao() - h}px) scale(${a.e})`;
+      b.img.style.opacity = a.op; b.img.style.zIndex = i === sel ? 2 : 1;
+      b.img.style.filter = i === sel ? 'none' : 'brightness(.62)';
+    });
+  }
+  function quadro(agora) {
+    if (!visivel || document.hidden || !gl) { rodando = false; return; }
+    const dt = (agora - ultimo) / 1000;
+    if (dt >= .03) { ultimo = agora; relogio += Math.min(dt, .1); desenhar(Math.min(dt, .1)); }
+    requestAnimationFrame(quadro);
+  }
+  function acordar() {
+    if (!gl) { if (L) simples(); return; }
+    if (parado) { desenhar(1); return; }
+    if (!rodando) { rodando = true; ultimo = performance.now(); requestAnimationFrame(quadro); }
+  }
+  function medir() {
+    L = cena.clientWidth; A = cena.clientHeight;
+    const dpr = Math.min(devicePixelRatio || 1, 1.75);
+    if (gl) { tela.width = L * dpr; tela.height = A * dpr; }
+    bonecos.forEach((b, i) => Object.assign(b, alvo(i)));
+    cenario();
+    if (gl && !parado) desenhar(0);
+    acordar();
+  }
+
+  function falar(texto) {
+    clearInterval(digitando);
+    $('#falatoda').textContent = texto;
+    const saida = $('#falaletras');
+    if (parado) { saida.textContent = texto; return; }
+    let n = 0; saida.textContent = '';
+    digitando = setInterval(() => { saida.textContent = texto.slice(0, ++n); if (n >= texto.length) clearInterval(digitando); }, 24);
+  }
+  function escolher(i, pose) {
+    sel = (i + ELENCO.length) % ELENCO.length;
+    const p = ELENCO[sel];
+    palco.style.setProperty('--cor', p.cor);
+    $('#fnome').textContent = p.nome; $('#fpapel').textContent = p.papel;
+    $('#fhab').replaceChildren(...p.hab.map(h => el('li', '', h)));
+    const bt = $('#fbtn');
+    bt.textContent = p.botao;
+    bt.href = p.zap ? ZAP + encodeURIComponent(p.zap) : '#pedir';
+    if (p.zap) { bt.target = '_blank'; bt.rel = 'noopener'; } else bt.removeAttribute('target');
+    document.querySelectorAll('#elenco button').forEach((b, n) => b.setAttribute('aria-pressed', n === sel));
+    falar(p.fala);
+    if (pose) bonecos[sel].pose = 0;
+    if (L) { cenario(); acordar(); }
+  }
+  $('#fbtn').addEventListener('click', () => {
+    const p = ELENCO[sel];
+    if (!p.marcar) return;
+    form.reset(); modeloEscolhido = '';
+    for (const [campo, v] of Object.entries(p.marcar)) form.querySelectorAll(`[name=${campo}]`).forEach(c => c.checked = [].concat(v).includes(c.value));
+    atualizar();
+  });
+  ELENCO.forEach((p, i) => {
+    const b = el('button'), im = el('img');
+    b.type = 'button'; b.setAttribute('aria-label', p.nome);
+    im.src = 'arquivos/r-' + p.id + '.webp'; im.alt = ''; im.width = im.height = 72;
+    b.append(im); b.onclick = () => escolher(i, true);
+    $('#elenco').append(b);
+  });
+  // Tocar no personagem ou arrastar para o lado
+  let x0 = null;
+  cena.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  cena.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) return escolher(sel + (dx < 0 ? 1 : -1), true);
+    const x = e.clientX - cena.getBoundingClientRect().left;
+    const op = ELENCO.map((_, i) => i).filter(i => alvo(i).op);
+    escolher(op.reduce((m, i) => Math.abs(alvo(i).x - x) < Math.abs(alvo(m).x - x) ? i : m), true);
+  });
+  cena.addEventListener('pointercancel', () => { x0 = null; });
+
+  try { gl = ligar(); } catch (e) { gl = null; }
+  function trocarParaSimples() { gl = null; tela.style.display = 'none'; $('#bonecos').replaceChildren(...bonecos.map(b => b.img)); if (L) simples(); }
+  if (!gl) trocarParaSimples();
+  else bonecos.forEach(b => {
+    const pronto = () => { if (!gl) return; try { textura(b); acordar(); } catch (e) { trocarParaSimples(); } };
+    if (b.img.complete && b.img.naturalWidth) pronto(); else b.img.onload = pronto;
+  });
+  tela.addEventListener('webglcontextlost', trocarParaSimples);
+  escolher(1, false);
+  new ResizeObserver(medir).observe(cena);
+  new IntersectionObserver(v => { visivel = v[0].isIntersecting; if (visivel) acordar(); }).observe(cena);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) acordar(); });
+})();
+
+// Espaço+
+const lista = (typeof MODELOS === 'undefined' ? [] : MODELOS)
+  .filter(m => m && m.nome && m.situacao !== 'rascunho')
+  .sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
+function ficha(m) {
+  const c = el('article', 'modelo'), capa = el('div', 'capa'), info = el('div', 'info');
+  if (m.capa) { const i = el('img'); i.src = m.capa; i.alt = 'Capa do modelo ' + m.nome; i.loading = 'lazy'; capa.append(i); }
+  else capa.append(el('span', 'mono', m.arquivo || m.nome));
+  const dia = m.data ? new Date(m.data + 'T12:00:00') : null, valida = dia && !isNaN(dia);
+  const idade = valida ? (Date.now() - dia) / 864e5 : 999;
+  if (idade < 30 && m.situacao !== 'fora de venda') info.append(el('span', 'novo', 'Novo'));
+  info.append(el('h3', '', m.nome));
+  if (m.descricao) info.append(el('p', 'suave', m.descricao));
+  if (m.funcoes && m.funcoes.length) info.append(el('p', '', m.funcoes.join(', ')));
+  info.append(el('p', 'mono suave', [m.versao, valida && 'atualizado em ' + dia.toLocaleDateString('pt-BR'), m.requisitos].filter(Boolean).join(' · ')));
+  info.append(el('p', 'preco', m.preco || 'Sob consulta'));
+  if (m.situacao === 'fora de venda') info.append(el('p', 'suave', 'Fora de venda'));
+  else {
+    const a = el('a', 'btn', 'Quero este modelo');
+    a.href = '#pedir';
+    a.onclick = () => {
+      modeloEscolhido = m.nome;
+      form.querySelector('[name=base][value^="Quero"]').checked = true;
+      atualizar();
+    };
+    info.append(a);
+  }
+  c.append(capa, info);
+  return c;
+}
+function mostrar(categoria) {
+  const grade = el('div', 'lista');
+  lista.filter(m => !categoria || m.categoria === categoria).forEach(m => grade.append(ficha(m)));
+  $('#modelos').replaceChildren(grade);
+  document.querySelectorAll('#filtros button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === categoria));
+}
+if (lista.length) {
+  if (lista.length >= 6) {
+    ['', ...new Set(lista.map(m => m.categoria).filter(Boolean))].forEach(c => {
+      const b = el('button', '', c || 'Todos');
+      b.type = 'button'; b.dataset.c = c; b.onclick = () => mostrar(c);
+      $('#filtros').append(b);
+    });
+    $('#filtros').hidden = false;
+  }
+  mostrar('');
+}
+</script>
+</body>
+</html>
