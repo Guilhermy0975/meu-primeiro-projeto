@@ -6,200 +6,228 @@
 <title>Atomic Vendas | Bots de WhatsApp em ZIP</title>
 <meta name="description" content="Bots de WhatsApp entregues em ZIP, com código aberto. Escolha uma base pronta ou encomende a sua com a Guizh Bots.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B0C0E">
+<meta name="theme-color" content="#1B1330">
 <meta property="og:title" content="Atomic Vendas | Bots de WhatsApp em ZIP">
 <meta property="og:description" content="Escolha uma base pronta ou encomende a sua. O arquivo é seu.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0C0E'/%3E%3Cg fill='none' stroke='%23C89D54' stroke-width='1.8'%3E%3Cellipse cx='16' cy='16' rx='5' ry='13'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='13' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='13' transform='rotate(120 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23DB2643'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cellipse cx='16' cy='16' rx='5' ry='13'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='13' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='13' transform='rotate(120 16 16)'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-@font-face{font-family:Newsreader;src:url(arquivos/newsreader.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Archivo;src:url(arquivos/archivo.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Archivo;src:url(arquivos/archivo-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Plex Mono";src:url(arquivos/plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
-:root{--fundo:#0B0C0E;--grafite:#14161A;--linha:#2A2C31;--campo:#6E6A62;--marfim:#F3F1EC;--cinza:#A29E96;--latao:#C89D54;--vermelho:#B93838;
-  --serifa:Newsreader,Georgia,serif;--texto:Archivo,system-ui,sans-serif;--mono:"Plex Mono",Consolas,monospace}
+@font-face{font-family:Lilita;src:url(arquivos/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:MPlus;src:url(arquivos/mplus-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:MPlus;src:url(arquivos/mplus-800.woff2) format("woff2");font-weight:800;font-display:swap}
+/* cada personagem pinta a página */
+:root{--cor:#DB2643;--sobre:#fff;--papel:#FFEDF0;--claro:#FFC2CB;--gig:rgba(255,255,255,.2);--tinta:#1B1330;--suave:#574E6B;
+  --titulo:Lilita,"Arial Black",sans-serif;--texto:MPlus,system-ui,sans-serif}
+[data-tema=azul]{--cor:#1B4FD8;--papel:#E8F1FF;--claro:#A9D3FF}
+[data-tema=grupo]{--cor:#FFB020;--sobre:#1B1330;--papel:#FFF4DA;--claro:#FFDD94;--gig:rgba(27,19,48,.13)}
+[data-tema=ametista]{--cor:#7A3EE0;--papel:#F3ECFF;--claro:#D6BFFF}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:84px;color-scheme:dark}
-body{background:var(--fundo);color:var(--marfim);font:400 17px/1.6 var(--texto);-webkit-text-size-adjust:100%}
-a{color:var(--latao);text-underline-offset:4px}
+html{scroll-padding-top:80px}
+body{background:var(--papel);color:var(--tinta);font:500 17px/1.6 var(--texto);-webkit-text-size-adjust:100%}
+body,.palco,.cheia,.btn.cor,.canal{transition:background-color .35s,color .35s}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 img{display:block;max-width:100%;height:auto}
 ul,ol{list-style:none}
-:focus-visible{outline:2px solid var(--latao);outline-offset:3px}
-.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--marfim);color:var(--fundo);padding:10px 16px}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:#fff;color:var(--tinta);padding:10px 16px}
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--serifa);font-weight:400;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.02em}
-h2{font-size:clamp(30px,3.8vw,44px);line-height:1.12;letter-spacing:-.012em}
-h3{font-size:26px;line-height:1.2}
-p{max-width:62ch}
-.suave{color:var(--cinza)}
-.mono{font-family:var(--mono);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1px solid var(--latao);border-radius:2px;font:600 16px/1.2 var(--texto);text-decoration:none;color:var(--latao);background:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s;text-align:center}
-.btn:hover{border-color:var(--marfim);color:var(--marfim)}
-.btn.cheio{background:var(--latao);color:var(--fundo)}
-.btn.cheio:hover{background:var(--marfim);border-color:var(--marfim);color:var(--fundo)}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05}
+h3{font-size:26px;line-height:1.15}
+p{max-width:60ch}
+.suave{color:var(--suave)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:3px solid var(--tinta);border-radius:14px;font:800 17px/1.2 var(--texto);text-decoration:none;color:var(--tinta);background:#fff;box-shadow:0 5px 0 var(--tinta);cursor:pointer;text-align:center;transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--tinta)}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--tinta)}
+.btn.cor{background:var(--cor);color:var(--sobre)}
 /* topo */
-header{position:sticky;top:0;z-index:10;background:var(--fundo);border-bottom:1px solid var(--latao)}
-.topo{display:flex;align-items:center;gap:28px;min-height:64px}
-.marca{display:flex;align-items:center;gap:10px;font:400 23px/1 var(--serifa);color:var(--marfim);text-decoration:none;white-space:nowrap}
-.marca svg{width:26px;height:26px;flex:none}
-nav{margin-left:auto;display:flex;gap:26px}
-nav a{color:var(--marfim);text-decoration:none;font-size:15px;padding:12px 0}
-nav a:hover{color:var(--latao)}
-.topo .btn{min-height:44px;padding:8px 18px;font-size:15px}
-.menu{display:none;margin-left:auto;background:none;border:0;color:var(--marfim);font:400 16px var(--texto);min-height:44px;padding:0 6px;cursor:pointer}
-.curto{display:none}
+header{position:sticky;top:0;z-index:10;background:var(--tinta);color:#fff}
+.topo{display:flex;align-items:center;gap:26px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;font:400 25px/1 var(--titulo);color:#fff;text-decoration:none;white-space:nowrap}
+.marca svg{width:28px;height:28px;flex:none;color:var(--claro)}
+nav{margin-left:auto;display:flex;gap:24px}
+nav a{text-decoration:none;font-weight:800;font-size:15px;padding:12px 0}
+nav a:hover{color:var(--claro)}
+.topo .btn{min-height:44px;padding:6px 18px;font-size:15px;border:0;box-shadow:none;border-radius:12px;white-space:nowrap}
+.topo .btn:hover{transform:none;background:var(--claro)}
+.menu{display:none;margin-left:auto;background:none;border:0;color:#fff;font:800 16px var(--texto);min-height:44px;padding:0 6px;cursor:pointer}
+header :focus-visible{outline-color:#fff;box-shadow:none}
 /* tela de escolha */
-.palco{overflow:hidden;border-bottom:1px solid var(--linha);--cor:#D9605A}
-.grade{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,280px);grid-template-rows:1fr auto;gap:0 20px;min-height:min(calc(100vh - 65px),820px);padding-top:28px;padding-bottom:24px}
-.abre{align-self:center}
-.abre h1{font-size:clamp(34px,3.5vw,46px);line-height:1.08}
-.abre p{font-size:19px;line-height:1.5;margin-top:18px}
-.cena{position:relative;min-height:480px;cursor:pointer;touch-action:pan-y}
+.palco{position:relative;overflow:hidden;background:var(--cor);color:var(--sobre)}
+.palco::after{content:"";position:absolute;inset:auto 0 -1px;height:27px;background:var(--papel);clip-path:polygon(0 100%,100% 0,100% 100%);transition:background-color .35s}
+.grade{position:relative;display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,300px);grid-template-rows:1fr auto;gap:0 20px;min-height:min(calc(100vh - 64px),820px);padding-top:20px;padding-bottom:44px}
+.abre{align-self:center;position:relative;z-index:2}
+.abre h1{font-size:clamp(36px,3.9vw,52px);line-height:1.02}
+.abre p{font-size:19px;line-height:1.45;margin:16px 0 22px;font-weight:800}
+.cena{position:relative;min-height:470px;cursor:pointer;touch-action:pan-y}
 .cena canvas{position:absolute;inset:0;width:100%;height:100%}
-.bonecos img{position:absolute;left:0;top:0;transform-origin:50% 100%;max-width:none;transition:transform .35s,opacity .35s,filter .35s}
-.atomo,.piso{position:absolute;left:0;top:0;color:var(--cor);transition:transform .35s}
-.atomo{opacity:.5}
-.elenco{grid-column:2;display:flex;justify-content:center;gap:10px;padding-top:16px}
-.elenco button{width:74px;height:74px;padding:0;background:var(--grafite);border:1px solid var(--campo);border-radius:2px;cursor:pointer;overflow:hidden;transition:border-color .15s}
-.elenco img{width:100%;height:100%;opacity:.55;transition:opacity .15s}
-.elenco button:hover img,.elenco [aria-pressed=true] img{opacity:1}
-.elenco [aria-pressed=true]{border-color:var(--latao);box-shadow:inset 0 0 0 1px var(--latao)}
-.ficha{align-self:center;grid-column:3;grid-row:1}
-.ficha h2{font-size:42px}
-.papel{color:var(--latao);font-weight:600;margin-top:4px}
-.fala{margin:18px 0;padding:16px 18px;border:1px solid var(--latao);background:var(--grafite);min-height:112px}
-.ficha li{padding:9px 0;border-top:1px solid var(--linha);font-size:16px}
-.ficha .btn{width:100%;margin-top:18px}
+.gigante{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:400 200px/.9 var(--titulo);color:var(--gig);white-space:nowrap;pointer-events:none}
+.bonecos img{position:absolute;left:0;top:0;transform-origin:50% 100%;max-width:none;transition:transform .35s,opacity .35s}
+.atomo,.piso{position:absolute;left:0;top:0;transition:transform .35s}
+.atomo{color:var(--sobre);opacity:.4}
+.corte{position:absolute;left:0;right:0;top:20%;height:clamp(130px,30%,230px);z-index:3;overflow:hidden;clip-path:polygon(0 14%,100% 0,100% 86%,0 100%);background:var(--tinta);visibility:hidden;pointer-events:none}
+.corte img{width:100%;height:100%;object-fit:cover;padding:6px 0}
+.corte.vai{animation:corte .95s both}
+.corte.vai img{animation:olhos .95s both}
+@keyframes corte{0%{visibility:visible;transform:translateX(-101%)}22%{transform:none}72%{transform:none}100%{visibility:visible;transform:translateX(101%)}}
+@keyframes olhos{0%{transform:translateX(12%) scale(1.12)}22%{transform:scale(1.12)}72%{transform:translateX(-2%) scale(1.12)}100%{transform:translateX(-8%) scale(1.12)}}
+.elenco{grid-column:2;display:flex;justify-content:center;gap:12px;padding-top:14px;position:relative;z-index:2}
+.elenco button{width:76px;height:76px;padding:0;background:#fff;border:3px solid var(--tinta);border-radius:16px;cursor:pointer;overflow:hidden;transition:transform .15s}
+.elenco img{width:100%;height:100%}
+.elenco button:nth-child(1){background:#FFB020}.elenco button:nth-child(2){background:#DB2643}.elenco button:nth-child(3){background:#1B4FD8}.elenco button:nth-child(4){background:#7A3EE0}
+.elenco [aria-pressed=true]{transform:translateY(-8px);border-color:#fff;box-shadow:0 0 0 3px var(--tinta)}
+.ficha{align-self:center;grid-column:3;grid-row:1;position:relative;z-index:2;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:22px;padding:20px 20px 24px}
+.ficha h2{font-size:44px;line-height:1}
+.papel{font-weight:800;margin-top:4px;color:var(--suave);line-height:1.35}
+.fala{margin:14px 0;padding:13px 16px;border-radius:14px;background:var(--papel);min-height:110px;transition:background-color .35s}
+.ficha ul{margin-bottom:18px}
+.ficha li,.pacote li{padding:5px 0 5px 26px;position:relative;font-size:16px;line-height:1.4}
+.ficha li::before,.pacote li::before{content:"";position:absolute;left:2px;top:.72em;width:12px;height:12px;border-radius:50%;background:var(--cor);border:2px solid var(--tinta)}
+.ficha .btn{width:100%}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.faixa{padding:88px 0}
-.faixa.g{background:var(--grafite)}
+/* seções */
+.faixa{padding:84px 0}
+.branca{background:#fff}
+.cheia{background:var(--cor);color:var(--sobre)}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
 .dois{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,88px)}
-.dois p{margin-top:20px}
-/* sobre */
-.confere h3{margin-bottom:14px}
-.confere li{padding:14px 0;border-top:1px solid var(--linha)}
-.confere li:last-child{border-bottom:1px solid var(--linha)}
-/* espaco+ */
-.cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-.cab p{margin-top:14px}
-.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.dois p{margin-top:18px}
+.chibi{width:auto;height:230px}
+.confere h3{margin-bottom:12px}
+.confere li{padding:13px 0;border-top:3px solid var(--claro)}
+.mono{font-family:Consolas,"Courier New",monospace;font-size:15px}
+.cab{margin-bottom:30px}.cab p{margin-top:12px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
 .filtros[hidden]{display:none}
-.filtros button{min-height:44px;padding:0 16px;background:none;border:1px solid var(--campo);border-radius:2px;color:var(--marfim);font:400 15px var(--texto);cursor:pointer}
-.filtros button[aria-pressed=true]{border-color:var(--latao);color:var(--latao)}
-.vazio{border:1px solid var(--linha);padding:clamp(28px,5vw,60px);display:grid;gap:14px}
-.vazio .acoes{margin-top:14px}
-.lista{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.modelo{border:1px solid var(--linha);background:var(--fundo);display:flex;flex-direction:column;min-width:0}
+.filtros button{min-height:46px;padding:0 18px;background:#fff;border:3px solid var(--tinta);border-radius:14px;color:var(--tinta);font:800 15px var(--texto);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--cor);color:var(--sobre)}
+.vazio{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:28px clamp(22px,4vw,52px);display:flex;align-items:center;gap:clamp(20px,4vw,52px)}
+.vazio p{margin:10px 0 22px}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.modelo{border:3px solid var(--tinta);border-radius:22px;background:#fff;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .modelo:first-child{grid-column:1/-1;flex-direction:row}
 .modelo:first-child .capa{width:46%;flex:none;aspect-ratio:auto;min-height:300px}
-.capa{aspect-ratio:4/3;background:var(--grafite);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--linha)}
-.modelo:first-child .capa{border-bottom:0;border-right:1px solid var(--linha)}
+.capa{aspect-ratio:4/3;background:var(--claro);display:grid;place-items:center;overflow:hidden}
 .capa img{width:100%;height:100%;object-fit:cover}
-.capa span{padding:20px;color:var(--latao);overflow-wrap:anywhere;text-align:center}
-.info{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.capa span{padding:20px;overflow-wrap:anywhere;text-align:center;font-weight:700}
+.info{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .info .btn{margin-top:auto;align-self:start}
-.info .novo{align-self:start;background:var(--vermelho);color:var(--marfim);font-size:14px;line-height:1;padding:6px 9px}
-.info .preco{font:400 26px/1.2 var(--serifa);color:var(--latao)}
-/* pacotes */
-.pacote{display:grid;grid-template-columns:4fr 5fr 3fr;gap:32px;padding:36px 0;border-top:1px solid var(--linha);align-items:start}
-.pacote:last-child{border-bottom:1px solid var(--linha)}
-.pacotes{margin-top:40px}
-.pacote .valor{color:var(--latao);margin-top:8px}
-.pacote ul{margin-top:12px;color:var(--cinza)}
-.pacote li{padding-left:20px;position:relative}
-.pacote li::before{content:"";position:absolute;left:0;top:.78em;width:9px;height:1px;background:var(--latao)}
-.pacote .btn{justify-self:end;width:100%;max-width:270px}
-/* ganhos */
-.ganhos{display:grid;grid-template-columns:1fr 1fr;gap:36px clamp(32px,6vw,88px);margin-top:40px}
-.ganhos p{margin-top:8px;color:var(--cinza)}
-/* objecoes */
-.qr{margin-top:36px}
-.qr div{display:grid;grid-template-columns:5fr 7fr;gap:12px clamp(32px,6vw,88px);padding:26px 0;border-top:1px solid var(--linha)}
-.qr dt{font:400 23px/1.25 var(--serifa)}
-.qr dd{color:var(--cinza);max-width:62ch}
+.info .novo{align-self:start;background:var(--cor);color:var(--sobre);font-weight:800;font-size:14px;line-height:1;padding:7px 11px;border-radius:9px}
+.info .preco{font:400 28px/1.2 var(--titulo)}
+.pacotes{display:grid;gap:22px;margin-top:36px}
+.pacote{display:grid;grid-template-columns:150px 3fr 5fr 220px;gap:28px;align-items:center;border:3px solid var(--tinta);border-radius:22px;padding:22px 28px;background:var(--papel);transition:background-color .35s}
+.pacote .chibi{height:190px;justify-self:center}
+.pacote h3{font-size:31px}
+.pacote .valor{font-weight:800;margin-top:6px}
+.pacote ul{margin-top:8px}
+.ganhos{display:grid;grid-template-columns:1fr 1fr;gap:32px clamp(32px,6vw,88px);margin-top:36px}
+.ganhos p{margin-top:6px}
+.com-chibi{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.com-chibi .chibi{height:170px;flex:none}
+.qr{border-top:3px solid var(--tinta)}
+.qr div{display:grid;grid-template-columns:5fr 7fr;gap:8px clamp(32px,6vw,88px);padding:22px 0;border-bottom:3px solid var(--tinta)}
+.qr dt{font:400 23px/1.2 var(--titulo)}
+.qr dd{max-width:60ch}
+/* canal */
+.canal{background:var(--cor);color:var(--sobre);overflow:hidden}
+.canal .w{display:flex;align-items:center;justify-content:space-between;gap:36px}
+.canal p{margin:14px 0 24px;font-size:19px}
+.turma{display:flex;align-items:end;flex:none}
+.turma .chibi{height:260px;margin-left:-34px}.turma .chibi:nth-child(2){height:290px;z-index:1;position:relative}
 /* pedido */
-.pedido .olhos{width:100%;max-width:460px;border:1px solid var(--latao);margin-top:34px}
-fieldset{border:0;margin-bottom:28px;min-width:0}
-legend,.rot{font-weight:600;margin-bottom:10px;display:block;padding:0}
-.ops{display:flex;flex-wrap:wrap;gap:8px}
+.guia{position:sticky;top:88px;margin-top:26px;max-width:420px}
+.balao{background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:14px 18px;margin:0!important;font-weight:800;min-height:84px;display:flex;align-items:center;position:relative;z-index:1}
+.guia img{margin:-6px auto 0;width:360px;border-bottom:3px solid var(--tinta)}
+fieldset{border:0;margin-bottom:26px;min-width:0}
+legend,.rot{font:400 21px/1.2 var(--titulo);margin-bottom:12px;display:block;padding:0}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
 .ops label{position:relative;cursor:pointer}
 .ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.ops span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--campo);border-radius:2px;font-size:16px}
-.ops input:checked+span{border-color:var(--latao);background:var(--latao);color:var(--fundo)}
-.ops input:focus-visible+span{outline:2px solid var(--latao);outline-offset:3px}
-input[type=text]{width:100%;min-height:48px;margin-top:10px;padding:10px 14px;background:var(--fundo);border:1px solid var(--campo);border-radius:2px;color:var(--marfim);font:400 16px var(--texto)}
-input::placeholder{color:var(--cinza);opacity:1}
-.previa{background:var(--fundo);border-left:2px solid var(--latao);padding:16px 18px;white-space:pre-line;overflow-wrap:anywhere;margin-bottom:22px}
-.nota{font-size:15px;margin-top:14px;color:var(--cinza)}
-/* faq */
-details{border-top:1px solid var(--linha)}
-details:last-child{border-bottom:1px solid var(--linha)}
-summary{cursor:pointer;padding:20px 40px 20px 0;font-weight:600;position:relative;list-style:none}
+.ops span{display:flex;align-items:center;min-height:46px;padding:0 17px;border:3px solid var(--tinta);border-radius:14px;font-weight:800;font-size:16px;background:#fff}
+.ops input:checked+span{background:var(--cor);color:var(--sobre)}
+.ops input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+input[type=text]{width:100%;min-height:50px;margin-top:12px;padding:10px 16px;background:#fff;border:3px solid var(--tinta);border-radius:14px;color:var(--tinta);font:500 16px var(--texto)}
+input::placeholder{color:var(--suave);opacity:1}
+.previa{background:#fff;border-radius:4px 18px 18px 18px;padding:16px 20px;white-space:pre-line;overflow-wrap:anywhere;margin:0 0 22px!important}
+.nota{font-size:15px;margin-top:16px;color:var(--suave)}
+details{border:3px solid var(--tinta);border-radius:16px;margin-bottom:12px;background:#fff}
+summary{cursor:pointer;padding:16px 52px 16px 20px;font-weight:800;position:relative;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 26px/1.3 var(--serifa);color:var(--latao)}
+summary::after{content:"+";position:absolute;right:18px;top:8px;font:400 30px/1.3 var(--titulo)}
 details[open] summary::after{content:"\2212"}
-details p{padding:0 40px 22px 0;margin:0!important;color:var(--cinza)}
-footer{border-top:1px solid var(--linha);padding:32px 0;font-size:15px;color:var(--cinza)}
+details p{padding:0 20px 18px;margin:0!important}
+footer{background:var(--tinta);color:#fff;padding:32px 0;font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
-footer a{padding:10px 0}
+footer a{padding:10px 0;font-weight:800}
 footer span:last-child{margin-left:auto}
+footer :focus-visible{outline-color:#fff;box-shadow:none}
 @media(max-width:960px){
-  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--fundo);border-bottom:1px solid var(--latao);flex-direction:column;gap:0;padding:8px 20px 16px}
-  nav.aberto{display:flex}
-  nav a{padding:14px 0;font-size:17px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--tinta);flex-direction:column;gap:0;padding:4px 20px 16px}
+  nav.aberto{display:flex}nav a{padding:13px 0;font-size:18px}
   .menu{display:block}.topo{gap:12px}
-  .longo{display:none}.curto{display:inline}
-}
-@media(max-width:960px){
-  .grade{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding-top:22px;padding-bottom:44px}
-  .abre h1{font-size:clamp(28px,7.6vw,44px)}
-  .abre p{margin-top:8px;font-size:17px}
-  .cena{min-height:0;height:min(46vh,520px);margin:0 -20px}
+  .longo{display:none!important}
+  .grade{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding-top:16px;padding-bottom:52px}
+  .abre h1{font-size:clamp(27px,7.4vw,46px)}
+  .abre p,.abre .btn{display:none}
+  .cena{min-height:0;height:min(50vh,540px);margin:4px -20px 0}
+  .corte{top:24%;height:max(100px,25vw)}
   .elenco,.ficha{grid-column:1;grid-row:auto}
-  .ficha{display:flex;flex-direction:column;margin-top:16px;width:100%;max-width:560px;justify-self:center}
-  .ficha h2{font-size:34px}
-  .fala{min-height:86px;margin:12px 0}
-  .ficha .btn{order:1;margin:0 0 16px}.ficha ul{order:2}
+  .ficha{display:flex;flex-direction:column;margin-top:18px;width:100%;max-width:560px;justify-self:center;padding:16px 18px 22px}
+  .ficha h2{font-size:36px}
+  .fala{min-height:84px;margin:10px 0 14px}
+  .ficha .btn{order:1;margin-bottom:12px}.ficha ul{order:2;margin:8px 0 0}
+  .pacote{grid-template-columns:130px 1fr;gap:16px 22px}
+  .pacote .chibi{grid-row:span 3}
+  .canal .w{flex-direction:column;align-items:start}
+  .turma{align-self:center;margin-bottom:-84px}
 }
+@media(min-width:961px){.curto,.canal-ficha{display:none!important}}
 @media(max-width:780px){
   body{font-size:16px}
-  .dois,.ganhos,.lista,.pacote,.qr div{grid-template-columns:1fr}
-  .faixa{padding:64px 0}
-  .pacote{gap:20px}.pacote .btn{justify-self:start;max-width:none}
-  .vazio .btn{width:100%}
+  .dois,.ganhos,.lista,.qr div{grid-template-columns:minmax(0,1fr)}
+  .faixa{padding:60px 0}
+  .vazio{flex-direction:column;align-items:start}.vazio .chibi{height:180px;align-self:center}
+  .vazio .btn,.canal .btn{width:100%}
+  .pacote{grid-template-columns:1fr;padding:22px 20px}.pacote .chibi{grid-row:auto;height:180px}
+  .pacote .btn{width:100%}
+  .com-chibi .chibi{height:120px}
+  .turma{margin-bottom:-60px}.turma .chibi{height:190px;margin-left:-30px}.turma .chibi:nth-child(2){height:215px}
   .modelo:first-child{flex-direction:column}
-  .modelo:first-child .capa{width:100%;min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--linha)}
-  .ganhos{gap:28px}
+  .modelo:first-child .capa{width:100%;min-height:0;aspect-ratio:4/3}
+  .guia{position:static;max-width:none}.guia img{width:270px}
   footer span:last-child{margin-left:0}
 }
-@media(max-width:380px){.marca svg{display:none}.topo .btn{padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:410px){.marca svg{display:none}.topo .btn{padding:6px 14px}}
+@media(max-width:350px){.marca{font-size:21px}.topo{gap:8px}.elenco{gap:8px}.elenco button{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header>
   <div class="w topo">
-    <a class="marca" href="#conteudo"><svg viewBox="0 0 32 32" fill="none" stroke="#C89D54" stroke-width="1.6" aria-hidden="true"><ellipse cx="16" cy="16" rx="5" ry="14"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(120 16 16)"/></svg>Atomic Vendas</a>
+    <a class="marca" href="#conteudo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><ellipse cx="16" cy="16" rx="5" ry="14"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(120 16 16)"/></svg>Atomic Vendas</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Principal">
-      <a href="#espaco">Espaço+</a><a href="#pacotes">Pacotes</a><a href="#pedir">Como pedir</a><a href="#duvidas">Dúvidas</a>
+      <a href="#espaco">Espaço+</a><a href="#pacotes">Pacotes</a><a href="#pedir">Como pedir</a><a href="#duvidas">Dúvidas</a><a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Canal</a>
     </nav>
-    <a class="btn cheio" href="#pedir"><span class="longo">Peça o seu ZIP personalizado</span><span class="curto">Pedir ZIP</span></a>
+    <a class="btn" href="#pedir">Pedir ZIP</a>
   </div>
 </header>
 
 <main id="conteudo">
   <section class="palco" id="escolha" aria-label="Escolha seu personagem">
+    <div class="corte" id="corte" aria-hidden="true"><img src="arquivos/o-atomic.webp" alt=""></div>
     <div class="w grade">
       <div class="abre">
         <h1>Seu bot de WhatsApp, entregue em ZIP. O arquivo é seu.</h1>
         <p>Escolha quem vai cuidar do seu pedido.</p>
+        <a class="btn" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a>
       </div>
       <div class="cena" id="cena">
-        <svg class="atomo" id="atomo" viewBox="0 0 400 400" fill="none" stroke="currentColor" aria-hidden="true"><ellipse cx="200" cy="200" rx="70" ry="192"/><ellipse cx="200" cy="200" rx="70" ry="192" transform="rotate(60 200 200)"/><ellipse cx="200" cy="200" rx="70" ry="192" transform="rotate(120 200 200)"/></svg>
-        <svg class="piso" id="piso" viewBox="0 0 400 80" fill="none" aria-hidden="true"><ellipse cx="200" cy="40" rx="196" ry="37" fill="#14161A" stroke="#C89D54"/><ellipse cx="200" cy="40" rx="160" ry="29" stroke="currentColor"/></svg>
+        <div class="gigante" id="gigante" aria-hidden="true">Atomic</div>
+        <svg class="atomo" id="atomo" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><ellipse cx="200" cy="200" rx="70" ry="192"/><ellipse cx="200" cy="200" rx="70" ry="192" transform="rotate(60 200 200)"/><ellipse cx="200" cy="200" rx="70" ry="192" transform="rotate(120 200 200)"/></svg>
+        <svg class="piso" id="piso" viewBox="0 0 400 80" fill="none" aria-hidden="true"><ellipse cx="200" cy="40" rx="196" ry="37" fill="#1B1330"/><ellipse cx="200" cy="37" rx="184" ry="31" fill="#fff"/></svg>
         <canvas id="tela" aria-hidden="true"></canvas>
         <div class="bonecos" id="bonecos" aria-hidden="true"></div>
       </div>
@@ -209,12 +237,13 @@ footer span:last-child{margin-left:auto}
         <p class="papel" id="fpapel">ZIP Personalizado</p>
         <p class="fala" id="fala"><span class="so-leitor" id="falatoda"></span><span id="falaletras" aria-hidden="true">Me diga o que o seu grupo precisa. Eu monto do zero.</span></p>
         <ul id="fhab"></ul>
-        <a class="btn cheio" id="fbtn" href="#pedir">Escolher Atomic</a>
+        <a class="btn cor" id="fbtn" href="#pedir">Escolher Atomic</a>
+        <a class="btn canal-ficha" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a>
       </div>
     </div>
   </section>
 
-  <section class="faixa g" id="sobre">
+  <section class="faixa" id="sobre">
     <div class="w dois">
       <div>
         <h2>Quem monta é quem responde.</h2>
@@ -233,37 +262,41 @@ footer span:last-child{margin-left:auto}
     </div>
   </section>
 
-  <section class="faixa" id="espaco">
+  <section class="faixa branca" id="espaco">
     <div class="w">
       <div class="cab"><div><h2>Espaço+</h2><p class="suave">Modelos publicados pela Guizh Bots. Cada um mostra o que faz, a versão e o que vem no ZIP.</p></div></div>
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar modelos" hidden></div>
       <div id="modelos">
         <div class="vazio">
-          <h3>Nenhum modelo publicado ainda.</h3>
-          <p class="suave">Os próximos saem primeiro no canal. Se você já sabe o que quer, dá para encomendar agora.</p>
-          <div class="acoes"><a class="btn" href="#pedir">Encomendar um ZIP</a><a class="btn" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a></div>
+          <img class="chibi" src="arquivos/c-nova-chora.webp" width="310" height="460" loading="lazy" alt="">
+          <div><h3>Nenhum modelo publicado ainda.</h3>
+          <p>Os próximos saem primeiro no canal. Se você já sabe o que quer, dá para encomendar agora.</p>
+          <div class="acoes"><a class="btn cor" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a><a class="btn" href="#pedir">Encomendar um ZIP</a></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="faixa g" id="pacotes">
+  <section class="faixa branca" id="pacotes" style="padding-top:0">
     <div class="w">
       <h2>Três formas de comprar.</h2>
       <div class="pacotes">
         <article class="pacote">
+          <img class="chibi" src="arquivos/c-niquel-feliz.webp" width="329" height="460" loading="lazy" alt="">
           <div><h3>ZIP Personalizado</h3><p class="valor">Sob orçamento</p></div>
           <div><p>Você descreve o grupo e as funções. Nós montamos a base, o menu e a identidade.</p>
             <ul><li>Funções escolhidas por você</li><li>Nome, menu e textos próprios</li><li>Prazo e valor fechados antes de começar</li></ul></div>
           <a class="btn" href="#pedir">Pedir personalizado</a>
         </article>
         <article class="pacote">
+          <img class="chibi" src="arquivos/c-nova-feliz.webp" width="326" height="460" loading="lazy" alt="">
           <div><h3>Base Pronta</h3><p class="valor">A partir de R$ 49</p></div>
           <div><p>Um modelo do Espaço+, testado e pronto para configurar.</p>
             <ul><li>Entrega em até 24 horas</li><li>Guia de instalação no ZIP</li><li>7 dias de suporte</li></ul></div>
           <a class="btn" href="#espaco">Ver bases prontas</a>
         </article>
         <article class="pacote">
+          <img class="chibi" src="arquivos/c-itria-chora.webp" width="300" height="460" loading="lazy" alt="">
           <div><h3>Manutenção e ajuste</h3><p class="valor">Sob orçamento</p></div>
           <div><p>Para quem já tem um bot que quebrou, ficou velho ou precisa de uma função nova.</p>
             <ul><li>Analisamos o código antes de dar preço</li><li>Você recebe o ZIP corrigido e a lista do que mudou</li><li>Se não valer o conserto, avisamos</li></ul></div>
@@ -273,7 +306,7 @@ footer span:last-child{margin-left:auto}
     </div>
   </section>
 
-  <section class="faixa">
+  <section class="faixa cheia">
     <div class="w">
       <h2>O que muda quando o arquivo é seu.</h2>
       <div class="ganhos">
@@ -285,9 +318,9 @@ footer span:last-child{margin-left:auto}
     </div>
   </section>
 
-  <section class="faixa g">
+  <section class="faixa">
     <div class="w">
-      <h2>Antes de pagar, confira.</h2>
+      <div class="com-chibi"><h2 style="padding-bottom:24px">Antes de pagar, confira.</h2><img class="chibi" src="arquivos/c-itria-brava.webp" width="317" height="460" loading="lazy" alt=""></div>
       <dl class="qr">
         <div><dt>Vai rodar no meu computador ou hospedagem?</dt><dd>Os requisitos aparecem em cada modelo. Na encomenda, conferimos seu ambiente antes do orçamento.</dd></div>
         <div><dt>E quando o WhatsApp mudar?</dt><dd>Mudanças no aplicativo podem quebrar funções. Dentro do prazo de suporte, corrigimos. Depois, vira manutenção com preço combinado.</dd></div>
@@ -297,13 +330,19 @@ footer span:last-child{margin-left:auto}
     </div>
   </section>
 
+  <section class="faixa canal" id="canal">
+    <div class="w">
+      <div><h2>Entre no canal da Guizh Bots.</h2><p>Modelo novo e aviso de atualização saem primeiro lá, no WhatsApp.</p><a class="btn" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a></div>
+      <div class="turma" aria-hidden="true"><img class="chibi" src="arquivos/c-itria-feliz.webp" width="337" height="460" loading="lazy" alt=""><img class="chibi" src="arquivos/c-nova-feliz.webp" width="326" height="460" loading="lazy" alt=""><img class="chibi" src="arquivos/c-niquel-feliz.webp" width="329" height="460" loading="lazy" alt=""></div>
+    </div>
+  </section>
+
   <section class="faixa pedido" id="pedir">
     <div class="w dois">
       <div>
         <h2>Peça o seu ZIP personalizado.</h2>
         <p>Responda cinco perguntas. O pedido abre no WhatsApp já escrito, e você revisa antes de enviar.</p>
-        <p class="suave">Ainda decidindo? <a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Siga o canal da Guizh Bots</a> para ver modelos novos.</p>
-        <img class="olhos" src="arquivos/atomic-olhos.webp" width="460" height="170" loading="lazy" alt="">
+        <div class="guia"><p class="balao" id="balao">Oi, eu sou a Nova! Me conta o que você precisa.</p><img id="nova" src="arquivos/n-oi.webp" width="496" height="576" alt=""></div>
       </div>
       <form id="form">
         <fieldset><legend>Para que é o bot?</legend><div class="ops" data-ops="uso" data-tipo="radio">Grupo|Vendas|Atendimento|Outro</div></fieldset>
@@ -315,15 +354,15 @@ footer span:last-child{margin-left:auto}
           <input type="text" name="data" id="data" maxlength="40" aria-label="Qual data?" placeholder="Qual data?" hidden></fieldset>
         <span class="rot">Sua mensagem</span>
         <p class="previa" id="previa"></p>
-        <a class="btn cheio" id="enviar" href="https://wa.me/559884699461?text=Ol%C3%A1!%20Quero%20um%20ZIP%20personalizado." target="_blank" rel="noopener">Abrir pedido no WhatsApp</a>
+        <a class="btn cor" id="enviar" href="https://wa.me/559884699461?text=Ol%C3%A1!%20Quero%20um%20ZIP%20personalizado." target="_blank" rel="noopener">Abrir pedido no WhatsApp</a>
         <p class="nota">Enviar o pedido não gera cobrança.</p>
       </form>
     </div>
   </section>
 
-  <section class="faixa g" id="duvidas">
+  <section class="faixa branca" id="duvidas">
     <div class="w dois">
-      <h2>Dúvidas</h2>
+      <div><h2 style="margin-bottom:20px">Dúvidas</h2><img class="chibi" src="arquivos/c-niquel-brava.webp" width="332" height="460" loading="lazy" alt=""></div>
       <div>
         <details><summary>Preciso saber programar?</summary><p>Para instalar, não: o guia mostra cada passo. Para mudar funções, ajuda saber o básico.</p></details>
         <details><summary>O que vem no ZIP?</summary><p>O código do bot, o arquivo de configuração e o guia de instalação.</p></details>
@@ -391,21 +430,43 @@ function atualizar() {
   $('#enviar').href = ZAP + encodeURIComponent(texto);
 }
 form.addEventListener('input', atualizar);
+const REACOES = {
+  uso: ['feliz', 'Boa! Agora marca as funções que não podem faltar.'],
+  funcoes: ['feliz', 'Anotado. Pode marcar quantas quiser.'],
+  outras: ['surpresa', 'Olha só! Escreve do seu jeito que a gente entende.'],
+  base: ['feliz', 'Certo. E onde ele vai rodar?'],
+  onde: ['feliz', 'Perfeito. Falta só o prazo.'],
+  prazo: ['feliz', 'Tudo pronto! Confere a mensagem e envia.'],
+  data: ['feliz', 'Data anotada! Confere a mensagem e envia.']
+};
+function reagir(cara, texto) {
+  const src = 'arquivos/n-' + cara + '.webp';
+  if (!$('#nova').src.endsWith(src)) $('#nova').src = src;
+  $('#balao').textContent = texto;
+}
+form.addEventListener('input', e => {
+  const v = e.target.value;
+  if (v === 'Não sei') reagir('duvida', 'Sem problema! A gente descobre isso junto na conversa.');
+  else if (v === 'Já tenho') reagir('surpresa', 'Ah, já tem uma? Manda ela na conversa para a gente olhar.');
+  else if (v === 'Esta semana') reagir('surpresa', 'Esta semana? Envia logo para a gente ver se dá!');
+  else if (v === 'Tenho uma data') reagir('surpresa', 'Qual data? Escreve aqui embaixo.');
+  else if (REACOES[e.target.name]) reagir(...REACOES[e.target.name]);
+});
 form.addEventListener('submit', e => { e.preventDefault(); $('#enviar').click(); });
 atualizar();
 
 // Tela de escolha
 const ELENCO = [
-  { id: 'grupo', nome: 'Níquel', papel: 'Bot para grupos e comunidades', cor: '#C89D54', rosto: [.526, .134],
+  { id: 'grupo', nome: 'Níquel', papel: 'Bot para grupos e comunidades', cor: [1, .69, .125], rosto: [.526, .134],
     fala: 'Eu sou a Níquel! Recebo quem chega, mando figurinha e cuido do menu.', hab: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'],
     botao: 'Escolher Níquel', marcar: { uso: 'Grupo', funcoes: ['Boas-vindas', 'Menu', 'Figurinhas', 'Moderação'] } },
-  { id: 'atomic', nome: 'Atomic', papel: 'ZIP Personalizado', cor: '#D9605A', rosto: [.49, .172],
+  { id: 'atomic', nome: 'Atomic', papel: 'ZIP Personalizado', cor: [.859, .149, .263], rosto: [.49, .172],
     fala: 'Me diga o que o seu grupo precisa. Eu monto do zero.', hab: ['Funções escolhidas por você', 'Nome, menu e textos próprios', 'Prazo e valor fechados antes'],
     botao: 'Escolher Atomic', marcar: { base: 'Não tenho' } },
-  { id: 'azul', nome: 'Nova', papel: 'Bot para responder clientes', cor: '#6FA8DC', rosto: [.515, .192],
+  { id: 'azul', nome: 'Nova', papel: 'Bot para responder clientes', cor: [.106, .31, .847], rosto: [.515, .192],
     fala: 'Oi, eu sou a Nova! Respondo seus clientes enquanto você faz outra coisa.', hab: ['Boas-vindas', 'Menu', 'Catálogo'],
     botao: 'Escolher Nova', marcar: { uso: 'Atendimento', funcoes: ['Boas-vindas', 'Menu', 'Catálogo'] } },
-  { id: 'ametista', nome: 'Ítria', papel: 'Conserto e ajuste de bot', cor: '#A98BD6', rosto: [.536, .129],
+  { id: 'ametista', nome: 'Ítria', papel: 'Conserto e ajuste de bot', cor: [.478, .243, .878], rosto: [.536, .129],
     fala: 'Sou a Ítria. Traga o bot quebrado: primeiro eu analiso, depois digo o preço.', hab: ['Análise antes do preço', 'ZIP corrigido e lista do que mudou', 'Aviso se não valer o conserto'],
     botao: 'Enviar meu caso', zap: 'Olá! Já tenho um bot e preciso de manutenção. O que acontece: ' }
 ];
@@ -422,25 +483,28 @@ const ELENCO = [
   // Onde cada personagem fica
   function alvo(i) {
     const n = ELENCO.length, perto = i === sel;
-    if (L >= 560) return { x: L * [.13, .38, .63, .88][i], e: perto ? 1 : .8, luz: perto ? 1 : .62, op: 1 };
+    if (L >= 560) return { x: L * [.15, .38, .62, .84][i], e: perto ? 1 : .8, luz: perto ? 1 : .55, op: 1 };
     const d = (i - sel + n) % n;
-    return [{ x: L * .5, e: 1, luz: 1, op: 1 }, { x: L * .84, e: .78, luz: .6, op: 1 }, { x: L * .5, e: .6, luz: .2, op: 0 }, { x: L * .16, e: .78, luz: .6, op: 1 }][d];
+    return [{ x: L * .5, e: 1, luz: 1, op: 1 }, { x: L * .84, e: .78, luz: .55, op: 1 }, { x: L * .5, e: .6, luz: .2, op: 0 }, { x: L * .16, e: .78, luz: .55, op: 1 }][d];
   }
   const altura = () => Math.min(A * .93, L >= 560 ? L * .36 / PROP : L * 1.3);
   const chao = () => A - Math.max(14, A * .035);
 
   function cenario() {
-    const a = alvo(sel), h = altura(), lp = h * .56, la = h * .82;
+    const a = alvo(sel), h = altura(), lp = h * .56, la = h * .64;
     const piso = $('#piso'), atomo = $('#atomo');
     piso.style.width = lp + 'px';
     piso.style.transform = `translate(${a.x - lp / 2}px,${chao() - lp * .1 - h * .012}px)`;
+    const g = $('#gigante');
+    g.textContent = ELENCO[sel].nome;
+    g.style.fontSize = Math.min(L * (L < 560 ? .94 : .82) / (ELENCO[sel].nome.length * .5), A * .6) + 'px';
     atomo.style.width = la + 'px';
-    atomo.style.transform = `translate(${a.x - la / 2}px,${chao() - h * .98}px)`;
+    atomo.style.transform = `translate(${a.x - la / 2}px,${chao() - h * .97}px)`;
   }
 
   // Desenho com WebGL: respiração, balanço e virada do rosto
   const VS = 'attribute vec2 p;uniform vec4 r;uniform vec2 t;varying vec2 v;void main(){v=p;vec2 q=(r.xy+p*r.zw)/t*2.-1.;gl_Position=vec4(q.x,-q.y,0.,1.);}';
-  const FS = `precision mediump float;varying vec2 v;uniform sampler2D s;uniform vec2 rosto;uniform float resp,bal,olha,inc,luz,op;
+  const FS = `precision mediump float;varying vec2 v;uniform sampler2D s;uniform vec2 rosto;uniform vec3 fundo;uniform float resp,bal,olha,inc,luz,op;
     void main(){
       vec2 u=(v-vec2(.1,.0))/vec2(.8,1.);
       float alto=1.-u.y;
@@ -456,7 +520,7 @@ const ELENCO = [
       u.x-=olha*k*k;
       if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)discard;
       vec4 c=texture2D(s,u);
-      gl_FragColor=vec4(c.rgb*luz,c.a)*op;
+      gl_FragColor=vec4(mix(fundo*c.a,c.rgb,luz),c.a)*op;
     }`;
   const U = {};
   function ligar() {
@@ -474,7 +538,7 @@ const ELENCO = [
     g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW);
     const loc = g.getAttribLocation(prog, 'p');
     g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
-    ['r', 't', 'rosto', 'resp', 'bal', 'olha', 'inc', 'luz', 'op'].forEach(n => U[n] = g.getUniformLocation(prog, n));
+    ['r', 't', 'rosto', 'resp', 'bal', 'olha', 'inc', 'luz', 'op', 'fundo'].forEach(n => U[n] = g.getUniformLocation(prog, n));
     g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
     g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     return g;
@@ -494,7 +558,7 @@ const ELENCO = [
     const h0 = altura(), y0 = chao(), dpr = tela.width / L;
     gl.viewport(0, 0, tela.width, tela.height);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(U.t, L, A);
+    gl.uniform2f(U.t, L, A); gl.uniform3fv(U.fundo, ELENCO[sel].cor);
     const k = parado ? 1 : 1 - Math.exp(-dt * 9);
     const ordem = bonecos.map((b, i) => i).sort((a, b) => (a === sel) - (b === sel) || bonecos[a].e - bonecos[b].e);
     for (const i of ordem) {
@@ -505,7 +569,7 @@ const ELENCO = [
       const t = parado ? 0 : relogio, vivo = i === sel ? 1 : .6;
       // pose: abaixa, pula e assenta
       let pulo = 0, amassa = 0;
-      if (b.pose < .7 && !parado) {
+      if (b.pose >= 0 && b.pose < .7 && !parado) {
         const q = b.pose;
         if (q < .12) amassa = q / .12;
         else if (q < .5) { const j = (q - .12) / .38; pulo = 4 * j * (1 - j); amassa = -.5 * pulo; }
@@ -531,8 +595,7 @@ const ELENCO = [
       const a = alvo(i), w = h * PROP;
       b.img.style.width = w + 'px'; b.img.style.height = h + 'px';
       b.img.style.transform = `translate(${a.x - w / 2}px,${chao() - h}px) scale(${a.e})`;
-      b.img.style.opacity = a.op; b.img.style.zIndex = i === sel ? 2 : 1;
-      b.img.style.filter = i === sel ? 'none' : 'brightness(.62)';
+      b.img.style.opacity = i === sel ? 1 : a.op * .55; b.img.style.zIndex = i === sel ? 2 : 1;
     });
   }
   function quadro(agora) {
@@ -567,7 +630,12 @@ const ELENCO = [
   function escolher(i, pose) {
     sel = (i + ELENCO.length) % ELENCO.length;
     const p = ELENCO[sel];
-    palco.style.setProperty('--cor', p.cor);
+    document.documentElement.dataset.tema = p.id;
+    if (pose && !parado) {
+      const c = $('#corte');
+      c.firstElementChild.src = 'arquivos/o-' + p.id + '.webp';
+      c.classList.remove('vai'); void c.offsetWidth; c.classList.add('vai');
+    }
     $('#fnome').textContent = p.nome; $('#fpapel').textContent = p.papel;
     $('#fhab').replaceChildren(...p.hab.map(h => el('li', '', h)));
     const bt = $('#fbtn');
@@ -576,7 +644,7 @@ const ELENCO = [
     if (p.zap) { bt.target = '_blank'; bt.rel = 'noopener'; } else bt.removeAttribute('target');
     document.querySelectorAll('#elenco button').forEach((b, n) => b.setAttribute('aria-pressed', n === sel));
     falar(p.fala);
-    if (pose) bonecos[sel].pose = 0;
+    if (pose) bonecos[sel].pose = parado ? 0 : -.6;
     if (L) { cenario(); acordar(); }
   }
   $('#fbtn').addEventListener('click', () => {
@@ -585,6 +653,7 @@ const ELENCO = [
     form.reset(); modeloEscolhido = '';
     for (const [campo, v] of Object.entries(p.marcar)) form.querySelectorAll(`[name=${campo}]`).forEach(c => c.checked = [].concat(v).includes(c.value));
     atualizar();
+    reagir('feliz', 'Boa escolha! Já marquei o básico, confere se é isso.');
   });
   ELENCO.forEach((p, i) => {
     const b = el('button'), im = el('img');
@@ -615,6 +684,7 @@ const ELENCO = [
   });
   tela.addEventListener('webglcontextlost', trocarParaSimples);
   escolher(1, false);
+  addEventListener('load', () => setTimeout(() => ELENCO.forEach(p => { new Image().src = 'arquivos/o-' + p.id + '.webp'; }), 800));
   new ResizeObserver(medir).observe(cena);
   new IntersectionObserver(v => { visivel = v[0].isIntersecting; if (visivel) acordar(); }).observe(cena);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) acordar(); });
