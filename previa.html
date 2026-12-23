@@ -16,15 +16,15 @@
 @font-face{font-family:MPlus;src:url(arquivos/mplus-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:MPlus;src:url(arquivos/mplus-800.woff2) format("woff2");font-weight:800;font-display:swap}
 /* cada personagem pinta a página */
-:root{--cor:#DB2643;--sobre:#fff;--papel:#FFEDF0;--claro:#FFC2CB;--gig:rgba(255,255,255,.2);--tinta:#1B1330;--suave:#574E6B;
+:root{--cor:#DB2643;--sobre:#fff;--papel:#FFEDF0;--claro:#FFC2CB;--gig:rgba(255,255,255,.2);--fundo2:#AE1830;--tinta:#1B1330;--suave:#574E6B;
   --titulo:Lilita,"Arial Black",sans-serif;--texto:MPlus,system-ui,sans-serif}
-[data-tema=azul]{--cor:#1B4FD8;--papel:#E8F1FF;--claro:#A9D3FF}
-[data-tema=grupo]{--cor:#FFB020;--sobre:#1B1330;--papel:#FFF4DA;--claro:#FFDD94;--gig:rgba(27,19,48,.13)}
-[data-tema=ametista]{--cor:#7A3EE0;--papel:#F3ECFF;--claro:#D6BFFF}
+[data-tema=azul]{--cor:#1B4FD8;--papel:#E8F1FF;--claro:#A9D3FF;--fundo2:#12389E}
+[data-tema=grupo]{--cor:#FFB020;--sobre:#1B1330;--papel:#FFF4DA;--claro:#FFDD94;--gig:rgba(27,19,48,.13);--fundo2:#F09400}
+[data-tema=ametista]{--cor:#7A3EE0;--papel:#F3ECFF;--claro:#D6BFFF;--fundo2:#5A28B4}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-padding-top:80px}
 body{background:var(--papel);color:var(--tinta);font:500 17px/1.6 var(--texto);-webkit-text-size-adjust:100%}
-body,.palco,.cheia,.btn.cor,.canal{transition:background-color .35s,color .35s}
+body,.palco,.cheia,.canal{transition:background-color .35s,color .35s}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 img{display:block;max-width:100%;height:auto}
 ul,ol{list-style:none}
@@ -39,7 +39,15 @@ p{max-width:60ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:3px solid var(--tinta);border-radius:14px;font:800 17px/1.2 var(--texto);text-decoration:none;color:var(--tinta);background:#fff;box-shadow:0 5px 0 var(--tinta);cursor:pointer;text-align:center;transition:transform .1s,box-shadow .1s}
 .btn:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--tinta)}
 .btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--tinta)}
-.btn.cor{background:var(--cor);color:var(--sobre)}
+/* [7] CTA principal sempre escuro com texto branco; a cor do tema fica só na sombra */
+.btn.cor{background:var(--tinta);color:#fff;box-shadow:0 5px 0 var(--cor)}
+.btn.cor:hover{box-shadow:0 3px 0 var(--cor)}
+.btn.cor:active{box-shadow:0 0 0 var(--cor)}
+/* [1] Secundário vazado, para não disputar com o CTA principal */
+.btn.vazado{background:none;color:var(--sobre);border-color:currentColor;box-shadow:none}
+.btn.vazado:hover{transform:none;background:rgba(27,19,48,.18)}
+/* [5] Verde do WhatsApp com texto escuro: branco sobre #25D366 não passa em AA */
+.btn.zap{background:#25D366;color:var(--tinta)}
 /* topo */
 header{position:sticky;top:0;z-index:10;background:var(--tinta);color:#fff}
 .topo{display:flex;align-items:center;gap:26px;min-height:64px}
@@ -47,18 +55,30 @@ header{position:sticky;top:0;z-index:10;background:var(--tinta);color:#fff}
 .marca svg{width:28px;height:28px;flex:none;color:var(--claro)}
 nav{margin-left:auto;display:flex;gap:24px}
 nav a{text-decoration:none;font-weight:800;font-size:15px;padding:12px 0}
-nav a:hover{color:var(--claro)}
-.topo .btn{min-height:44px;padding:6px 18px;font-size:15px;border:0;box-shadow:none;border-radius:12px;white-space:nowrap}
-.topo .btn:hover{transform:none;background:var(--claro)}
+nav a:hover,nav summary:hover{color:var(--claro)}
+/* [2] "Ajuda" agrupa Como pedir e Dúvidas */
+.ajuda{position:relative}
+.ajuda summary{font-weight:800;font-size:15px;padding:12px 18px 12px 0;cursor:pointer;list-style:none;position:relative}
+.ajuda summary::-webkit-details-marker{display:none}
+.ajuda summary::after{content:"";position:absolute;right:2px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}
+.ajuda div{position:absolute;right:0;top:100%;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:6px 18px;min-width:180px}
+.ajuda div a{display:block}
+.ajuda div a:hover{color:var(--tinta);text-decoration:underline}
+/* [2] Botão flutuante: some na abertura e no formulário, onde já existe um CTA */
+.flutua{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;transition:opacity .2s,transform .2s,visibility .2s}
+.flutua.some{opacity:0;visibility:hidden;transform:translateY(12px)}
 .menu{display:none;margin-left:auto;background:none;border:0;color:#fff;font:800 16px var(--texto);min-height:44px;padding:0 6px;cursor:pointer}
 header :focus-visible{outline-color:#fff;box-shadow:none}
 /* tela de escolha */
 .palco{position:relative;overflow:hidden;background:var(--cor);color:var(--sobre)}
 .palco::after{content:"";position:absolute;inset:auto 0 -1px;height:27px;background:var(--papel);clip-path:polygon(0 100%,100% 0,100% 100%);transition:background-color .35s}
-.grade{position:relative;display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,300px);grid-template-rows:1fr auto;gap:0 20px;min-height:min(calc(100vh - 64px),820px);padding-top:20px;padding-bottom:44px}
+.grade{position:relative;display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) minmax(0,300px);grid-template-rows:1fr auto auto;gap:0 20px;min-height:min(calc(100vh - 64px),820px);padding-top:20px;padding-bottom:44px}
 .abre{align-self:center;position:relative;z-index:2}
-.abre h1{font-size:clamp(36px,3.9vw,52px);line-height:1.02}
-.abre p{font-size:19px;line-height:1.45;margin:16px 0 22px;font-weight:800}
+.abre h1{font-size:clamp(34px,3.35vw,48px);line-height:1.03}
+/* [1] Linha curta de oferta */
+.abre p{font-size:18px;line-height:1.45;margin:14px 0 20px;font-weight:800}
+/* [1] Texto secundário: branco em fundo escuro semitransparente, legível nos 4 temas */
+.dica{grid-column:2;justify-self:center;background:rgba(27,19,48,.82);color:#fff;font-weight:800;font-size:16px;line-height:1.3;padding:8px 18px;border-radius:12px;margin-top:10px;position:relative;z-index:2;text-align:center}
 .cena{position:relative;min-height:470px;cursor:pointer;touch-action:pan-y}
 .cena canvas{position:absolute;inset:0;width:100%;height:100%}
 .gigante{position:absolute;left:50%;top:4%;transform:translateX(-50%);font:400 200px/.9 var(--titulo);color:var(--gig);white-space:nowrap;pointer-events:none}
@@ -71,7 +91,7 @@ header :focus-visible{outline-color:#fff;box-shadow:none}
 .corte.vai img{animation:olhos .95s both}
 @keyframes corte{0%{visibility:visible;transform:translateX(-101%)}22%{transform:none}72%{transform:none}100%{visibility:visible;transform:translateX(101%)}}
 @keyframes olhos{0%{transform:translateX(12%) scale(1.12)}22%{transform:scale(1.12)}72%{transform:translateX(-2%) scale(1.12)}100%{transform:translateX(-8%) scale(1.12)}}
-.elenco{grid-column:2;display:flex;justify-content:center;gap:12px;padding-top:14px;position:relative;z-index:2}
+.elenco{grid-column:2;display:flex;justify-content:center;gap:14px;padding-top:20px;position:relative;z-index:2}
 .elenco button{width:76px;height:76px;padding:0;background:#fff;border:3px solid var(--tinta);border-radius:16px;cursor:pointer;overflow:hidden;transition:transform .15s}
 .elenco img{width:100%;height:100%}
 .elenco button:nth-child(1){background:#FFB020}.elenco button:nth-child(2){background:#DB2643}.elenco button:nth-child(3){background:#1B4FD8}.elenco button:nth-child(4){background:#7A3EE0}
@@ -81,14 +101,17 @@ header :focus-visible{outline-color:#fff;box-shadow:none}
 .papel{font-weight:800;margin-top:4px;color:var(--suave);line-height:1.35}
 .fala{margin:14px 0;padding:13px 16px;border-radius:14px;background:var(--papel);min-height:110px;transition:background-color .35s}
 .ficha ul{margin-bottom:18px}
-.ficha li,.pacote li{padding:5px 0 5px 26px;position:relative;font-size:16px;line-height:1.4}
+/* [3] Listas com bolinha maiores e com mais respiro */
+.ficha li,.pacote li{padding:4px 0 4px 26px;position:relative;font-size:16px;line-height:1.5}
+.pacote li{font-size:17px;line-height:1.6}
 .ficha li::before,.pacote li::before{content:"";position:absolute;left:2px;top:.72em;width:12px;height:12px;border-radius:50%;background:var(--cor);border:2px solid var(--tinta)}
 .ficha .btn{width:100%}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* seções */
 .faixa{padding:84px 0}
 .branca{background:#fff}
-.cheia{background:var(--cor);color:var(--sobre)}
+/* [4] Fundo desce para um tom mais escuro da mesma cor */
+.cheia{background:linear-gradient(170deg,var(--cor),var(--fundo2));color:var(--sobre)}
 .acoes{display:flex;flex-wrap:wrap;gap:14px}
 .dois{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,88px)}
 .dois p{margin-top:18px}
@@ -101,8 +124,13 @@ header :focus-visible{outline-color:#fff;box-shadow:none}
 .filtros[hidden]{display:none}
 .filtros button{min-height:46px;padding:0 18px;background:#fff;border:3px solid var(--tinta);border-radius:14px;color:var(--tinta);font:800 15px var(--texto);cursor:pointer}
 .filtros button[aria-pressed=true]{background:var(--cor);color:var(--sobre)}
-.vazio{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:28px clamp(22px,4vw,52px);display:flex;align-items:center;gap:clamp(20px,4vw,52px)}
-.vazio p{margin:10px 0 22px}
+/* [3] Estado vazio compacto */
+.vazio{background:var(--papel);border:3px solid var(--tinta);border-radius:18px;padding:14px 22px;display:flex;align-items:center;gap:18px;transition:background-color .35s}
+.vazio .chibi{height:104px;flex:none}
+.vazio h3{font-size:22px}
+.vazio p{margin-top:4px;font-size:16px;line-height:1.45}
+.vazio .acoes{margin-left:auto;flex:none;gap:10px}
+.vazio .btn{min-height:46px;padding:8px 16px;font-size:15px}
 .lista{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .modelo{border:3px solid var(--tinta);border-radius:22px;background:#fff;display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .modelo:first-child{grid-column:1/-1;flex-direction:row}
@@ -139,6 +167,10 @@ header :focus-visible{outline-color:#fff;box-shadow:none}
 .balao{background:#fff;border:3px solid var(--tinta);border-radius:18px;padding:14px 18px;margin:0!important;font-weight:800;min-height:84px;display:flex;align-items:center;position:relative;z-index:1}
 .guia img{margin:-6px auto 0;width:360px;border-bottom:3px solid var(--tinta)}
 fieldset{border:0;margin-bottom:26px;min-width:0}
+/* [5] Passo a passo: só vale no celular (veja a media query) */
+.andar,.conta{display:none}
+.nota{display:flex;align-items:center;gap:8px}
+.nota svg{width:20px;height:20px;flex:none}
 legend,.rot{font:400 21px/1.2 var(--titulo);margin-bottom:12px;display:block;padding:0}
 .ops{display:flex;flex-wrap:wrap;gap:10px}
 .ops label{position:relative;cursor:pointer}
@@ -149,14 +181,19 @@ legend,.rot{font:400 21px/1.2 var(--titulo);margin-bottom:12px;display:block;pad
 input[type=text]{width:100%;min-height:50px;margin-top:12px;padding:10px 16px;background:#fff;border:3px solid var(--tinta);border-radius:14px;color:var(--tinta);font:500 16px var(--texto)}
 input::placeholder{color:var(--suave);opacity:1}
 .previa{background:#fff;border-radius:4px 18px 18px 18px;padding:16px 20px;white-space:pre-line;overflow-wrap:anywhere;margin:0 0 22px!important}
-.nota{font-size:15px;margin-top:16px;color:var(--suave)}
-details{border:3px solid var(--tinta);border-radius:16px;margin-bottom:12px;background:#fff}
-summary{cursor:pointer;padding:16px 52px 16px 20px;font-weight:800;position:relative;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:18px;top:8px;font:400 30px/1.3 var(--titulo)}
-details[open] summary::after{content:"\2212"}
-details p{padding:0 20px 18px;margin:0!important}
-footer{background:var(--tinta);color:#fff;padding:32px 0;font-size:15px}
+.nota{font-size:16px;font-weight:800;margin-top:18px;color:var(--tinta)}
+.faq details{border:3px solid var(--tinta);border-radius:16px;margin-bottom:12px;background:#fff}
+.faq summary{cursor:pointer;padding:16px 52px 16px 20px;font-weight:800;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:8px;font:400 30px/1.3 var(--titulo)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding:0 20px 18px;margin:0!important}
+/* [8] Faixa de prova social: o HTML está comentado até haver dado real */
+.prova{background:#fff;padding:48px 0}
+.prova ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:24px}
+.prova img{border:3px solid var(--tinta);border-radius:16px;width:100%}
+/* espaço no fim para o botão flutuante não cobrir os links */
+footer{background:var(--tinta);color:#fff;padding:32px 0 92px;font-size:15px}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 footer a{padding:10px 0;font-weight:800}
 footer span:last-child{margin-left:auto}
@@ -165,11 +202,18 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--tinta);flex-direction:column;gap:0;padding:4px 20px 16px}
   nav.aberto{display:flex}nav a{padding:13px 0;font-size:18px}
   .menu{display:block}.topo{gap:12px}
-  .longo{display:none!important}
-  .grade{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding-top:16px;padding-bottom:52px}
+  .ajuda summary{display:none}
+  .ajuda div{display:block;position:static;background:none;border:0;padding:0;color:#fff}
+  .grade{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0;padding-top:18px;padding-bottom:52px}
   .abre h1{font-size:clamp(27px,7.4vw,46px)}
-  .abre p,.abre .btn{display:none}
-  .cena{min-height:0;height:min(50vh,540px);margin:4px -20px 0}
+  .abre p{font-size:15px;line-height:1.4;margin:8px 0 14px}
+  .abre .acoes{flex-wrap:nowrap;gap:10px}
+  .abre .btn{flex:1;padding:8px 10px;min-height:48px;font-size:16px}
+  .dica{grid-column:1;font-size:15px;margin-top:12px}
+  /* [1] Mais folga em cima e dos lados das personagens */
+  .cena{min-height:0;height:min(41vh,520px);margin:18px -8px 0}
+  .elenco{gap:14px;padding:24px 0 4px}
+  .elenco button{width:68px;height:68px}
   .corte{top:24%;height:max(100px,25vw)}
   .elenco,.ficha{grid-column:1;grid-row:auto}
   .ficha{display:flex;flex-direction:column;margin-top:18px;width:100%;max-width:560px;justify-self:center;padding:16px 18px 22px}
@@ -186,19 +230,36 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   body{font-size:16px}
   .dois,.ganhos,.lista,.qr div{grid-template-columns:minmax(0,1fr)}
   .faixa{padding:60px 0}
-  .vazio{flex-direction:column;align-items:start}.vazio .chibi{height:180px;align-self:center}
-  .vazio .btn,.canal .btn{width:100%}
+  .canal .btn{width:100%}
+  .vazio{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;padding:14px 16px}
+  .vazio .chibi{height:88px}.vazio h3{font-size:20px}
+  .vazio .acoes{grid-column:1/-1;margin:0}.vazio .btn{flex:1 1 auto}
+  /* [4] Mais espaço entre os 4 itens */
+  .ganhos{gap:42px}
+  /* [6] Personagem maior ao lado das dúvidas */
+  #duvidas .chibi{height:280px;margin:0 auto}
   .pacote{grid-template-columns:1fr;padding:22px 20px}.pacote .chibi{grid-row:auto;height:180px}
   .pacote .btn{width:100%}
   .com-chibi .chibi{height:120px}
   .turma{margin-bottom:-60px}.turma .chibi{height:190px;margin-left:-30px}.turma .chibi:nth-child(2){height:215px}
   .modelo:first-child{flex-direction:column}
   .modelo:first-child .capa{width:100%;min-height:0;aspect-ratio:4/3}
-  .guia{position:static;max-width:none}.guia img{width:270px}
+  /* [5] Nova em formato compacto + um passo por vez */
+  .guia{position:static;max-width:none;display:flex;flex-direction:row-reverse;align-items:center;gap:12px}
+  .guia img{width:92px;height:92px;flex:none;margin:0;object-fit:cover;object-position:60% 12%;border:3px solid var(--tinta);border-radius:18px;background:var(--claro)}
+  .balao{flex:1;font-size:15px;line-height:1.45;min-height:92px;padding:10px 14px}
+  .passos .passo:not(.atual){display:none}
+  .passos .passo{margin-bottom:20px}
+  .passos .conta{display:block;font-weight:800;font-size:15px;margin-bottom:16px}
+  .conta i{display:block;height:10px;border:2px solid var(--tinta);border-radius:6px;margin-top:8px;background:linear-gradient(var(--cor),var(--cor)) 0/var(--p,16%) 100% no-repeat #fff}
+  .passos .andar{display:flex;gap:12px}
+  .andar .btn{flex:1}.andar .btn[hidden]{display:none}
+  .passos #enviar{width:100%}
+  .ops span{padding:0 14px;font-size:15px}
+  legend:focus,.rot:focus{outline:none}
   footer span:last-child{margin-left:0}
 }
-@media(max-width:410px){.marca svg{display:none}.topo .btn{padding:6px 14px}}
-@media(max-width:350px){.marca{font-size:21px}.topo{gap:8px}.elenco{gap:8px}.elenco button{width:64px;height:64px}}
+@media(max-width:350px){.elenco{gap:12px}.elenco button{width:58px;height:58px}.abre .btn{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -209,9 +270,11 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
     <a class="marca" href="#conteudo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><ellipse cx="16" cy="16" rx="5" ry="14"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="5" ry="14" transform="rotate(120 16 16)"/></svg>Atomic Vendas</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Principal">
-      <a href="#espaco">Espaço+</a><a href="#pacotes">Pacotes</a><a href="#pedir">Como pedir</a><a href="#duvidas">Dúvidas</a><a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Canal</a>
+      <!-- [2] Menu com 4 itens; "Ajuda" reúne Como pedir e Dúvidas -->
+      <a href="#espaco">Espaço+</a><a href="#pacotes">Pacotes</a>
+      <details class="ajuda"><summary>Ajuda</summary><div><a href="#pedir">Como pedir</a><a href="#duvidas">Dúvidas</a></div></details>
+      <a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Canal</a>
     </nav>
-    <a class="btn" href="#pedir">Pedir ZIP</a>
   </div>
 </header>
 
@@ -221,8 +284,9 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
     <div class="w grade">
       <div class="abre">
         <h1>Seu bot de WhatsApp, entregue em ZIP. O arquivo é seu.</h1>
-        <p>Escolha quem vai cuidar do seu pedido.</p>
-        <a class="btn" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a>
+        <!-- [1] Linha de oferta + CTA principal antes do secundário -->
+        <p>Código aberto, sem mensalidade, você hospeda onde quiser.</p>
+        <div class="acoes"><a class="btn" href="#pedir">Quero meu ZIP</a><a class="btn vazado" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a></div>
       </div>
       <div class="cena" id="cena">
         <div class="gigante" id="gigante" aria-hidden="true">Atomic</div>
@@ -231,6 +295,8 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
         <canvas id="tela" aria-hidden="true"></canvas>
         <div class="bonecos" id="bonecos" aria-hidden="true"></div>
       </div>
+      <!-- [1] Texto com contraste garantido, logo acima do que ele explica -->
+      <p class="dica">Escolha quem vai cuidar do seu pedido</p>
       <div class="elenco" id="elenco" role="group" aria-label="Personagens"></div>
       <div class="ficha">
         <h2 id="fnome">Atomic</h2>
@@ -269,9 +335,9 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
       <div id="modelos">
         <div class="vazio">
           <img class="chibi" src="arquivos/c-nova-chora.webp" width="310" height="460" loading="lazy" alt="">
-          <div><h3>Nenhum modelo publicado ainda.</h3>
-          <p>Os próximos saem primeiro no canal. Se você já sabe o que quer, dá para encomendar agora.</p>
-          <div class="acoes"><a class="btn cor" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a><a class="btn" href="#pedir">Encomendar um ZIP</a></div></div>
+          <div><h3>Nenhum modelo publicado ainda</h3><p>Os próximos saem primeiro no canal.</p></div>
+          <!-- [3] "Avise-me" abre uma conversa no WhatsApp com o pedido de aviso já escrito -->
+          <div class="acoes"><a class="btn cor" href="https://wa.me/559884699461?text=Ol%C3%A1!%20Me%20avise%20quando%20sair%20modelo%20novo%20no%20Espa%C3%A7o%2B." target="_blank" rel="noopener">Avise-me quando lançar</a><a class="btn" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a></div>
         </div>
       </div>
     </div>
@@ -318,6 +384,20 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
     </div>
   </section>
 
+  <!-- [8] PROVA SOCIAL: tire este bloco do comentário só quando tiver dado real.
+       Publique apenas prints autorizados pelo cliente, com nome e número borrados.
+  <section class="prova">
+    <div class="w">
+      <h2>[NÚMERO REAL] bots entregues.</h2>
+      <ul>
+        <li><img src="arquivos/prova-1.webp" width="600" height="800" loading="lazy" alt="[O que o cliente diz no print]"></li>
+        <li><img src="arquivos/prova-2.webp" width="600" height="800" loading="lazy" alt="[O que o cliente diz no print]"></li>
+        <li><img src="arquivos/prova-3.webp" width="600" height="800" loading="lazy" alt="[O que o cliente diz no print]"></li>
+      </ul>
+    </div>
+  </section>
+  -->
+
   <section class="faixa">
     <div class="w">
       <div class="com-chibi"><h2 style="padding-bottom:24px">Antes de pagar, confira.</h2><img class="chibi" src="arquivos/c-itria-brava.webp" width="317" height="460" loading="lazy" alt=""></div>
@@ -341,21 +421,24 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
     <div class="w dois">
       <div>
         <h2>Peça o seu ZIP personalizado.</h2>
-        <p>Responda cinco perguntas. O pedido abre no WhatsApp já escrito, e você revisa antes de enviar.</p>
-        <div class="guia"><p class="balao" id="balao">Oi, eu sou a Nova! Me conta o que você precisa.</p><img id="nova" src="arquivos/n-oi.webp" width="496" height="576" alt=""></div>
+        <p>São cinco perguntas rápidas. O pedido abre no WhatsApp já escrito, e você revisa antes de enviar.</p>
+        <div class="guia"><p class="balao" id="balao">Oi, eu sou a Nova! Me conta o que você precisa.</p><img id="nova" src="arquivos/n-oi.webp" width="496" height="576" loading="lazy" alt=""></div>
       </div>
+      <!-- [5] No celular vira passo a passo; no computador mostra tudo -->
       <form id="form">
-        <fieldset><legend>Para que é o bot?</legend><div class="ops" data-ops="uso" data-tipo="radio">Grupo|Vendas|Atendimento|Outro</div></fieldset>
-        <fieldset><legend>Quais funções são obrigatórias?</legend><div class="ops" data-ops="funcoes" data-tipo="checkbox">Boas-vindas|Menu|Figurinhas|Moderação|Sorteio|Catálogo</div>
+        <div class="conta" id="conta"><span></span><i></i></div>
+        <fieldset class="passo"><legend>Para que é o bot?</legend><div class="ops" data-ops="uso" data-tipo="radio">Grupo|Vendas|Atendimento|Outro</div></fieldset>
+        <fieldset class="passo"><legend>Quais funções são obrigatórias?</legend><div class="ops" data-ops="funcoes" data-tipo="checkbox">Boas-vindas|Menu|Figurinhas|Moderação|Sorteio|Catálogo</div>
           <input type="text" name="outras" maxlength="200" aria-label="Outras funções" placeholder="Outras funções"></fieldset>
-        <fieldset><legend>Já tem uma base?</legend><div class="ops" data-ops="base" data-tipo="radio">Não tenho|Já tenho|Quero um modelo do Espaço+</div></fieldset>
-        <fieldset><legend>Onde vai rodar?</legend><div class="ops" data-ops="onde" data-tipo="radio">Computador|Celular|Servidor|Não sei</div></fieldset>
-        <fieldset><legend>Para quando?</legend><div class="ops" data-ops="prazo" data-tipo="radio">Sem pressa|Esta semana|Tenho uma data</div>
+        <fieldset class="passo"><legend>Já tem uma base?</legend><div class="ops" data-ops="base" data-tipo="radio">Não tenho|Já tenho|Quero um modelo do Espaço+</div></fieldset>
+        <fieldset class="passo"><legend>Onde vai rodar?</legend><div class="ops" data-ops="onde" data-tipo="radio">Computador|Celular|Servidor|Não sei</div></fieldset>
+        <fieldset class="passo"><legend>Para quando?</legend><div class="ops" data-ops="prazo" data-tipo="radio">Sem pressa|Esta semana|Tenho uma data</div>
           <input type="text" name="data" id="data" maxlength="40" aria-label="Qual data?" placeholder="Qual data?" hidden></fieldset>
-        <span class="rot">Sua mensagem</span>
+        <div class="passo"><span class="rot">Sua mensagem</span>
         <p class="previa" id="previa"></p>
-        <a class="btn cor" id="enviar" href="https://wa.me/559884699461?text=Ol%C3%A1!%20Quero%20um%20ZIP%20personalizado." target="_blank" rel="noopener">Abrir pedido no WhatsApp</a>
-        <p class="nota">Enviar o pedido não gera cobrança.</p>
+        <a class="btn zap" id="enviar" href="https://wa.me/559884699461?text=Ol%C3%A1!%20Quero%20um%20ZIP%20personalizado." target="_blank" rel="noopener">Abrir pedido no WhatsApp</a>
+        <p class="nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v.01"/></svg>Enviar o pedido não gera cobrança.</p></div>
+        <div class="andar"><button class="btn" type="button" id="volta">Voltar</button><button class="btn cor" type="button" id="segue">Próximo</button></div>
       </form>
     </div>
   </section>
@@ -363,8 +446,9 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
   <section class="faixa branca" id="duvidas">
     <div class="w dois">
       <div><h2 style="margin-bottom:20px">Dúvidas</h2><img class="chibi" src="arquivos/c-niquel-brava.webp" width="332" height="460" loading="lazy" alt=""></div>
-      <div>
-        <details><summary>Preciso saber programar?</summary><p>Para instalar, não: o guia mostra cada passo. Para mudar funções, ajuda saber o básico.</p></details>
+      <div class="faq">
+        <!-- [6] Primeira pergunta já aberta -->
+        <details open><summary>Preciso saber programar?</summary><p>Para instalar, não: o guia mostra cada passo. Para mudar funções, ajuda saber o básico.</p></details>
         <details><summary>O que vem no ZIP?</summary><p>O código do bot, o arquivo de configuração e o guia de instalação.</p></details>
         <details><summary>Meu número pode ser bloqueado?</summary><p>Pode. O WhatsApp restringe automação não oficial e envio em massa. Use um número separado e não dispare mensagens para quem não pediu.</p></details>
         <details><summary>O bot fica ligado sozinho?</summary><p>Enquanto o computador ou servidor estiver ligado e conectado. A hospedagem não está inclusa, salvo se constar no orçamento.</p></details>
@@ -374,6 +458,9 @@ footer :focus-visible{outline-color:#fff;box-shadow:none}
     </div>
   </section>
 </main>
+
+<!-- [2] Botão flutuante -->
+<a class="btn flutua some" id="flutua" href="#pedir">Pedir ZIP</a>
 
 <footer><div class="w">
   <span>Atomic Vendas, uma loja da Guizh Bots.</span>
@@ -452,8 +539,54 @@ form.addEventListener('input', e => {
   else if (v === 'Tenho uma data') reagir('surpresa', 'Qual data? Escreve aqui embaixo.');
   else if (REACOES[e.target.name]) reagir(...REACOES[e.target.name]);
 });
-form.addEventListener('submit', e => { e.preventDefault(); $('#enviar').click(); });
+form.addEventListener('submit', e => { e.preventDefault(); if (celular.matches && passo < passos.length - 1) irPara(passo + 1, true); else $('#enviar').click(); });
 atualizar();
+
+// [2] Submenu "Ajuda": fecha ao escolher, ao clicar fora ou com Esc
+const ajuda = $('.ajuda');
+const menuEstreito = matchMedia('(max-width:960px)');
+const ajustarAjuda = () => { ajuda.open = menuEstreito.matches; }; // no celular fica sempre aberto dentro do menu
+menuEstreito.addEventListener('change', ajustarAjuda);
+ajustarAjuda();
+document.addEventListener('click', e => { if (!menuEstreito.matches && (!e.target.closest('.ajuda') || e.target.closest('.ajuda a'))) ajuda.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menuEstreito.matches) ajuda.open = false; });
+
+// [2] Botão flutuante: esconde onde já há um CTA na tela
+const naTela = new Set();
+const vigia = new IntersectionObserver(itens => {
+  itens.forEach(i => naTela[i.isIntersecting ? 'add' : 'delete'](i.target));
+  $('#flutua').classList.toggle('some', naTela.size > 0);
+}, { rootMargin: '-64px 0px -15% 0px' });
+[$('#escolha'), $('#pedir')].forEach(s => vigia.observe(s));
+
+// [5] Passo a passo do pedido (o CSS só aplica no celular)
+const passos = [...form.querySelectorAll('.passo')];
+const celular = matchMedia('(max-width:780px)');
+let passo = 0, espera = 0;
+function irPara(n, focar) {
+  clearTimeout(espera);
+  passo = Math.min(Math.max(n, 0), passos.length - 1);
+  passos.forEach((p, i) => p.classList.toggle('atual', i === passo));
+  const fim = passo === passos.length - 1;
+  $('#conta span').textContent = fim ? 'Tudo pronto' : `Passo ${passo + 1} de ${passos.length - 1}`;
+  $('#conta').style.setProperty('--p', (passo + 1) / passos.length * 100 + '%');
+  $('#volta').hidden = passo === 0;
+  $('#segue').hidden = fim;
+  if (focar && celular.matches) {
+    const t = passos[passo].querySelector('legend,.rot');
+    t.tabIndex = -1; t.focus({ preventScroll: true });
+  }
+}
+form.classList.add('passos');
+irPara(0);
+$('#segue').onclick = () => irPara(passo + 1, true);
+$('#volta').onclick = () => irPara(passo - 1, true);
+// Escolha única avança sozinha; pelo teclado, a pessoa usa "Próximo"
+form.addEventListener('click', e => {
+  if (!celular.matches || e.target.type !== 'radio' || !e.detail || e.target.value === 'Tenho uma data') return;
+  clearTimeout(espera);
+  espera = setTimeout(() => irPara(passo + 1, true), 450);
+});
 
 // Tela de escolha
 const ELENCO = [
@@ -485,7 +618,7 @@ const ELENCO = [
     const n = ELENCO.length, perto = i === sel;
     if (L >= 560) return { x: L * [.15, .38, .62, .84][i], e: perto ? 1 : .8, luz: perto ? 1 : .55, op: 1 };
     const d = (i - sel + n) % n;
-    return [{ x: L * .5, e: 1, luz: 1, op: 1 }, { x: L * .84, e: .78, luz: .55, op: 1 }, { x: L * .5, e: .6, luz: .2, op: 0 }, { x: L * .16, e: .78, luz: .55, op: 1 }][d];
+    return [{ x: L * .5, e: 1, luz: 1, op: 1 }, { x: L * .82, e: .74, luz: .55, op: 1 }, { x: L * .5, e: .6, luz: .2, op: 0 }, { x: L * .18, e: .74, luz: .55, op: 1 }][d];
   }
   const altura = () => Math.min(A * .93, L >= 560 ? L * .36 / PROP : L * 1.3);
   const chao = () => A - Math.max(14, A * .035);
@@ -653,6 +786,7 @@ const ELENCO = [
     form.reset(); modeloEscolhido = '';
     for (const [campo, v] of Object.entries(p.marcar)) form.querySelectorAll(`[name=${campo}]`).forEach(c => c.checked = [].concat(v).includes(c.value));
     atualizar();
+    irPara(0);
     reagir('feliz', 'Boa escolha! Já marquei o básico, confere se é isso.');
   });
   ELENCO.forEach((p, i) => {
@@ -713,6 +847,7 @@ function ficha(m) {
     a.onclick = () => {
       modeloEscolhido = m.nome;
       form.querySelector('[name=base][value^="Quero"]').checked = true;
+      irPara(0);
       atualizar();
     };
     info.append(a);
