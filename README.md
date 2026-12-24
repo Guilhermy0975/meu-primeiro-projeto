@@ -1,9 +1,9 @@
-# Atomic Vendas
+# Atomic Versões
 
-Site da Atomic Vendas, loja da Guizh Bots.
+Site da Atomic Versões, loja da Guizh Bots.
 
-- `index.html`: o site
-- `modelos.js`: os modelos do Espaço+ (as instruções estão dentro do arquivo)
+- `index.html`: o site. As versões ficam na seção marcada com `VERSÕES`
+- `previa.html` e `modelos.js`: versão colorida anterior, guardada para consulta
 - `arquivos/`: imagens e fontes
 
 Não envie ZIPs pagos para este repositório: ele é público.
