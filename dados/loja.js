@@ -13,7 +13,8 @@ const LOJA = {
 
 /* PREÇOS: único lugar. Use null para mostrar "Sob consulta". */
 const PRECOS = {
-  basePronta: 'R$ 49',      // aparece como "A partir de R$ 49"
+  basePronta: 'R$ 60',
+  aluguel: 'R$ 35',
   combo: null,
   personalizado: null,
   manutencao: null,
@@ -68,9 +69,12 @@ const EM_PRODUCAO = [
 
 /* PACOTES: as linhas usam sempre os mesmos títulos, para dar para comparar. */
 const PACOTES = [
-  { id: 'basePronta', nome: 'Base Pronta', texto: 'Uma versão já testada, pronta pra configurar.', destaque: true, aPartir: true,
+  { id: 'basePronta', nome: 'Base Pronta', texto: 'Uma versão já testada, pronta pra configurar.', destaque: true,
     linhas: { 'Você recebe': '1 versão do catálogo', 'Funções': 'As da versão', 'Prazo': 'Até ' + LOJA.entrega, 'Suporte': LOJA.suporte },
     botao: 'Escolher versão', link: '#versoes' },
+  { id: 'aluguel', nome: 'Aluguel', texto: 'Pra usar um bot do catálogo sem comprar a base.',
+    linhas: { 'Você recebe': '1 versão alugada', 'Funções': 'As da versão', 'Prazo': 'Período combinado no pedido', 'Suporte': 'Combinado no pedido' },
+    botao: 'Alugar um bot', link: '#pedido', modo: 'Aluguel' },
   { id: 'combo', nome: 'Combo de versões', texto: 'Duas ou mais versões no mesmo pedido.',
     linhas: { 'Você recebe': '2 ou mais versões', 'Funções': 'As de cada versão', 'Prazo': 'Combinado no pedido', 'Suporte': 'Combinado no pedido' },
     botao: 'Montar combo', pedido: 'Combo' },

@@ -3,7 +3,7 @@ $('#catalogo').innerHTML = PRODUTOS.map(cardProduto).join('');
 $('#producao').innerHTML = EM_PRODUCAO.map(p => `<div><h3>${esc(p.nome)}</h3><p>${esc(p.texto)}</p></div>`).join('');
 $('#planos').innerHTML = PACOTES.map(p => {
   const v = PRECOS[p.id];
-  const destino = p.zap ? `href="${zap(p.zap)}" ${FORA}` : p.pedido ? `href="#pedido" data-bot="${esc(p.pedido)}"` : `href="${esc(p.link)}"`;
+  const destino = p.zap ? `href="${zap(p.zap)}" ${FORA}` : p.pedido ? `href="#pedido" data-bot="${esc(p.pedido)}"` : `href="${esc(p.link)}"${p.modo ? ` data-modo="${esc(p.modo)}"` : ''}`;
   return `<article class="plano surge${p.destaque ? ' forte' : ''}"><h3>${esc(p.nome)}</h3><p>${esc(p.texto)}</p>
     <p class="preco">${v ? (p.aPartir ? '<small>A partir de</small> ' : '') + esc(v) : 'Sob consulta'}</p>
     <dl>${Object.entries(p.linhas).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>

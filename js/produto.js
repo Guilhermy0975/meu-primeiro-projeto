@@ -17,7 +17,7 @@ if (!p) {
     <section class="ficha-bot" id="ficha">
       <div class="quadro"><img src="${esc(p.arte)}" width="608" height="548" alt="${esc(p.arteAlt)}"></div>
       <div><h1>${esc(p.nome)}</h1><p class="intro">${esc(p.descricao)}</p>
-        <p class="preco">${esc(preco(p))}</p>
+        <p class="preco">${esc(preco(p))} ${aluguel()}</p>
         <div class="acoes"><a class="btn ouro" href="${pedir}">Solicitar ZIP</a><a class="btn" href="${zap(`Olá! Tenho uma dúvida sobre ${p.artigo} ${p.nome}: `)}" ${FORA}>Tirar dúvida</a></div>
         <dl class="tecnica"><div><dt>Versão</dt><dd>v${esc(p.versao)}</dd></div><div><dt>Arquivo</dt><dd class="mono">${esc(p.arquivo)}</dd></div><div><dt>Roda em</dt><dd>${esc(p.compatibilidade)}</dd></div><div><dt>Suporte</dt><dd>${esc(LOJA.suporte)}</dd></div></dl>
       </div>

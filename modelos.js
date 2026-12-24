@@ -18,7 +18,7 @@
     requisitos: "Node 20 ou superior",
     arquivo: "nome-do-arquivo.zip",
     capa: "arquivos/capa-do-modelo.webp",
-    preco: "R$ 49",
+    preco: "R$ 60",
     situacao: "publicado"
   },
 

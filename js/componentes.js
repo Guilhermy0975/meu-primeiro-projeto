@@ -16,7 +16,8 @@ const icone = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="curr
 const ATOMO = '<svg class="simbolo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><ellipse cx="32" cy="32" rx="11" ry="29"/><ellipse cx="32" cy="32" rx="11" ry="29" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="11" ry="29" transform="rotate(120 32 32)"/><circle cx="32" cy="32" r="4.5" fill="currentColor" stroke="none"/></svg>';
 
 const produto = id => PRODUTOS.find(p => p.id === id);
-const preco = p => { const v = PRECOS[p.id] || PRECOS.basePronta; return !v ? 'Sob consulta' : PRECOS[p.id] ? v : 'A partir de ' + v; };
+const preco = p => { const v = PRECOS[p.id] || PRECOS.basePronta; return v || 'Sob consulta'; };
+const aluguel = () => PRECOS.aluguel ? `<small>ou alugue por ${esc(PRECOS.aluguel)}</small>` : '';
 const linkProduto = p => `produto.html?bot=${encodeURIComponent(p.id)}`;
 
 function cabecalho(pagina) {
@@ -40,7 +41,7 @@ const cardProduto = p => `<article class="bot surge" style="--c:${esc(p.cor)}${p
     <p>${esc(p.resumo)}</p>
     <ul class="certos">${p.destaques.map(d => `<li>${icone('certo')}${esc(d)}</li>`).join('')}</ul>
     <p class="tec">${icone('aparelho')}v${esc(p.versao)}<i></i>${esc(p.compatibilidade)}</p>
-    <p class="preco">${esc(preco(p))}</p>
+    <p class="preco">${esc(preco(p))} ${aluguel()}</p>
     <div class="acoes"><a class="btn ouro" href="index.html#pedido" data-bot="${esc(p.nome)}">Solicitar ZIP</a><a class="btn" href="${linkProduto(p)}" aria-label="Ver detalhes de ${esc(p.nome)}">Ver detalhes</a></div>
   </div></article>`;
 const listaPerguntas = (l, abre = true) => l.map(([p, r], i) => `<details${abre && !i ? ' open' : ''}><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('');
