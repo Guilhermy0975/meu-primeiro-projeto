@@ -205,6 +205,7 @@ footer{border-top:1px solid var(--fio);padding:34px 0;color:var(--fraco);font-si
   body{font-size:16px}
   .faixa{padding-top:68px;padding-bottom:68px}
   .hero-arte{aspect-ratio:1.42}
+  .hero .acoes{width:100%}
   .hero .intro{font-size:18px;margin-bottom:24px}.hero .btn{width:100%;min-height:54px}
   .fatos li{flex-direction:column;gap:8px;padding:16px 8px;font-size:15px;line-height:1.3;text-align:center}.fatos .ic{width:25px;height:25px}
   .catalogo,.catalogo.dois,.planos,.ganhos,.breve,#producao{grid-template-columns:minmax(0,1fr)}
