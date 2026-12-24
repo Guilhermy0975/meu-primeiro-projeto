@@ -4,221 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atomic Versões | Bots de WhatsApp em ZIP</title>
-<meta name="description" content="Atomic Maga, Majestade, Treze ou um bot sob encomenda. Você recebe a pasta completa em ZIP, com código aberto e menu no seu nome.">
-<meta name="theme-color" content="#050505">
+<meta name="description" content="Atomic Maga, Majestade, Treze ou um bot com a identidade do seu grupo. Você recebe o ZIP completo, com código aberto e tutorial.">
+<meta name="theme-color" content="#070707">
 <meta property="og:title" content="Atomic Versões | Bots de WhatsApp em ZIP">
-<meta property="og:description" content="Escolha uma versão da Atomic ou encomende a sua. O arquivo é seu.">
+<meta property="og:description" content="Atomic Maga, Majestade, Treze ou um bot com a identidade do seu grupo. Você recebe o ZIP completo, com código aberto e tutorial.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://guilhermy0975.github.io/meu-primeiro-projeto/">
 <meta property="og:image" content="https://guilhermy0975.github.io/meu-primeiro-projeto/arquivos/v-capa.jpg">
-<link rel="icon" type="image/webp" href="arquivos/v-cab-atomic.webp">
-<style>
-@font-face{font-family:Anton;src:url(arquivos/anton.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url(arquivos/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:JetBrains;src:url(arquivos/jetbrains.woff2) format("woff2");font-display:swap}
-:root{--preto:#050505;--grafite:#101011;--linha:#29292b;--campo:#77736c;--branco:#F4F2EE;--cinza:#CFCAC2;--fraco:#A39E95;--ouro:#FFC628;
-  --atomic:#EB2D37;--nova:#3CCDFF;--itria:#A55FFF;--niquel:#FFC628;
-  --titulo:Anton,Impact,sans-serif;--texto:Inter,system-ui,sans-serif;--mono:JetBrains,Consolas,monospace}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:84px;color-scheme:dark}
-body{background:var(--preto);color:var(--branco);font:400 17px/1.6 var(--texto);-webkit-text-size-adjust:100%;overflow-x:clip}
-a{color:var(--ouro);text-underline-offset:4px}
-img{display:block;max-width:100%;height:auto}
-main{overflow-x:clip}
-ul{list-style:none}
-:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
-.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--branco);color:var(--preto);padding:10px 16px}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-.faixa{padding:96px 0}
-h1,h2,h3{font-family:var(--titulo);font-weight:400;letter-spacing:.012em;text-wrap:balance}
-h1{font-size:clamp(46px,6.3vw,88px);line-height:1.04}
-h1 span{color:var(--ouro)}
-h2{font-size:clamp(36px,4.6vw,60px);line-height:1.08}
-h3{font-size:28px;line-height:1.15;letter-spacing:.025em}
-p{max-width:62ch}
-.intro{color:var(--cinza);margin-top:14px;font-size:18px}
-.mono{font-family:var(--mono);font-size:14px;color:var(--fraco);line-height:1.6}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border:1px solid #6b675f;border-radius:3px;color:var(--branco);background:none;font:600 16px/1.2 var(--texto);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
-.btn:hover{border-color:var(--branco);background:rgba(255,255,255,.07)}
-.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:var(--preto);font-weight:700}
-.btn.ouro:hover{background:#FFDC7A;border-color:#FFDC7A}
-.acoes{display:flex;flex-wrap:wrap;gap:12px}
-/* topo */
-header{position:sticky;top:0;z-index:10;background:var(--preto);border-bottom:1px solid var(--linha)}
-.topo{display:flex;align-items:center;gap:26px;min-height:66px}
-.marca{display:flex;align-items:center;gap:10px;margin-right:auto;font:400 21px/1 var(--titulo);letter-spacing:.05em;color:var(--branco);text-decoration:none;white-space:nowrap}
-.marca img{height:32px;width:auto}
-nav{display:flex;gap:26px}
-nav a{color:var(--cinza);text-decoration:none;font-size:15px;font-weight:500;padding:12px 0}
-nav a:hover{color:var(--branco)}
-.topo .btn{min-height:44px;padding:8px 18px;font-size:15px}
-.menu{display:none;background:none;border:0;color:var(--branco);font:600 16px var(--texto);min-height:44px;padding:0 4px;cursor:pointer}
-/* abertura */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:88px}
-.hero .intro{font-size:20px;max-width:32em;margin:24px 0 34px}
-.atomo{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto}
-.orbita{position:absolute;border:1.5px solid;border-radius:50%;animation:gira var(--t) linear infinite}
-.orbita img{position:absolute;height:auto;animation:gira var(--t) linear infinite reverse}
-.o1{inset:0;--t:26s;border-color:rgba(60,205,255,.5)}.o1 img{width:62px;left:calc(50% - 31px);top:-37px;filter:drop-shadow(0 0 9px var(--nova))}
-.o2{inset:13%;--t:34s;border-color:rgba(165,95,255,.55);animation-direction:reverse}.o2 img{width:56px;left:calc(50% - 28px);bottom:-34px;filter:drop-shadow(0 0 9px var(--itria));animation-direction:normal}
-.o3{inset:26%;--t:21s;border-color:rgba(255,198,40,.6)}.o3 img{width:56px;right:-28px;top:calc(50% - 30px);filter:drop-shadow(0 0 9px var(--niquel))}
-.nucleo{position:absolute;width:31%;left:34.5%;top:31%;filter:drop-shadow(0 0 22px var(--atomic))}
-@keyframes gira{to{transform:rotate(360deg)}}
-/* irmãs */
-.irmas{background:var(--grafite);border-block:1px solid var(--linha)}
-.quatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
-.irma{position:relative;background:var(--preto);overflow:hidden;border-bottom:4px solid var(--c)}
-.palco{position:relative;height:430px;overflow:hidden}
-.palco::before{content:"";position:absolute;inset:0;background:var(--c);clip-path:circle(0% at 50% 60%);transition:clip-path .55s cubic-bezier(.2,.7,.2,1)}
-.palco img{position:absolute;left:50%;bottom:16px;height:390px;width:auto;max-width:none;transform:translateX(-50%);transition:opacity .3s}
-.sil{filter:drop-shadow(0 0 13px var(--c))}
-.cor{opacity:0}
-.irma.viva .palco::before{clip-path:circle(100% at 50% 60%)}
-.irma.viva .cor{opacity:1}
-.irma.viva .sil{opacity:0}
-.dados{padding:20px 20px 24px}
-.dados h3{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:32px}
-.dados kbd{font:400 15px/1 var(--mono);color:var(--branco);border:1px solid var(--c);border-radius:4px;padding:7px 10px;letter-spacing:0;white-space:nowrap}
-.dados p{color:var(--cinza);font-size:16px;margin-top:10px}
-/* versões */
-.versao{display:grid;background:var(--fundo);border:1px solid var(--borda);overflow:hidden}
-.versao .arte{width:100%;height:100%;object-fit:cover;min-height:0}
-.versao .texto{padding:30px;display:flex;flex-direction:column;align-items:start;gap:14px}
-.versao p{color:var(--cinza)}
-.versao .btn{margin-top:auto}
-.versao h3{font-size:36px;color:var(--nome)}
-.maga{--fundo:#091022;--borda:#33477E;--nome:var(--branco);grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:44px}
-.maga .texto{padding:clamp(28px,4vw,56px);justify-content:center;gap:18px}
-.maga h3{font-size:clamp(42px,5vw,64px)}
-.maga .btn{margin-top:8px}
-.novo{background:#2448D6;color:#fff;font-size:14px;font-weight:700;line-height:1;padding:7px 11px;border-radius:3px}
-.par{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
-.par .versao{grid-template-columns:42% minmax(0,1fr)}
-.par .arte{position:absolute;inset:0}
-.moldura{position:relative;min-height:340px}
-.majestade .arte{object-position:32% 50%}
-.majestade{--fundo:#180A06;--borda:#6A3420;--nome:#F2B25C}
-.treze{--fundo:#07130B;--borda:#23592F;--nome:#5FD27A}
-.breve{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--linha)}
-.breve h3{font-size:25px}
-.breve p{color:var(--cinza);font-size:16px;margin-top:6px}
-.breve .mono{margin:0 0 4px}
-/* pacotes */
-.pacotes{margin-top:40px;border-bottom:1px solid var(--linha)}
-.pacote{display:grid;grid-template-columns:4fr 6fr 210px;gap:16px 40px;align-items:center;padding:32px 0;border-top:1px solid var(--linha)}
-.pacote h3{font-size:32px}
-.pacote .valor{color:var(--ouro);font-weight:600;margin-top:4px}
-.pacote>p{color:var(--cinza)}
-.ganhos{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:44px}
-.ganhos li{border-top:3px solid var(--c);padding-top:18px}
-.ganhos strong{display:block;font-size:19px;line-height:1.35}
-.ganhos span{display:block;color:var(--cinza);margin-top:6px}
-/* pedido */
-.pedido{background:var(--ouro);color:var(--preto)}
-.pedido .w{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,72px);align-items:start}
-.pedido .intro{color:var(--preto)}
-.ficha{background:var(--preto);color:var(--branco);padding:clamp(22px,3vw,38px);border-radius:4px}
-fieldset{border:0;margin-bottom:26px;min-width:0}
-[hidden]{display:none!important}
-legend,.rot{font-weight:700;font-size:18px;margin-bottom:12px;padding:0;display:block}
-.ops{display:flex;flex-wrap:wrap;gap:8px}
-.ops label{position:relative}
-.ops input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.ops span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid var(--campo);border-radius:3px;font-size:16px}
-.ops input:checked+span{background:var(--ouro);border-color:var(--ouro);color:var(--preto);font-weight:600}
-.ops input:focus-visible+span{outline:2px solid var(--ouro);outline-offset:3px}
-input[type=text]{width:100%;min-height:50px;padding:10px 14px;background:var(--grafite);border:1px solid var(--campo);border-radius:3px;color:var(--branco);font:400 16px var(--texto)}
-.ops+input[type=text]{margin-top:10px}
-input::placeholder{color:var(--fraco);opacity:1}
-.previa{background:var(--grafite);border-radius:3px;padding:16px 18px;white-space:pre-line;overflow-wrap:anywhere;margin-bottom:20px;font-size:16px}
-.btn.zap{background:#25D366;border-color:#25D366;color:var(--preto);font-weight:700;min-height:54px;font-size:17px}
-.btn.zap:hover{background:#5BE38E;border-color:#5BE38E}
-.nota{margin-top:14px;font-weight:600;font-size:16px}
-.conta,.andar{display:none}
-/* canal */
-.canal{position:relative;overflow:hidden;text-align:center;padding:120px 0;isolation:isolate}
-.canal>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.canal::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 62% 75% at center,rgba(5,5,5,.95) 35%,rgba(5,5,5,.3))}
-.canal p{margin:14px auto 28px;font-size:19px}
-/* dúvidas */
-.duvidas{display:grid;grid-template-columns:4fr 8fr;gap:32px clamp(32px,6vw,88px)}
-details{border-top:1px solid var(--linha)}
-details:last-child{border-bottom:1px solid var(--linha)}
-summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-weight:600;font-size:18px;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:8px;top:12px;font:400 26px/1.5 var(--texto);color:var(--ouro)}
-details[open] summary::after{content:"\2212"}
-details p{color:var(--cinza);padding:0 44px 22px 0}
-footer{border-top:1px solid var(--linha);padding:30px 0;font-size:15px;color:var(--fraco)}
-footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
-footer span{margin-right:auto}
-footer a{color:var(--cinza);padding:10px 0}
-.flutua{display:none}
-@media(max-width:960px){
-  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--preto);border-bottom:1px solid var(--linha);padding:4px 20px 14px}
-  nav.aberto{display:flex}nav a{padding:14px 0;font-size:18px}
-  .menu{display:block}.topo{gap:14px}.topo .btn{display:none}
-  .quatro{grid-template-columns:1fr 1fr}
-  .ganhos{grid-template-columns:1fr 1fr}
-  .par{grid-template-columns:1fr}
-  .pacote{grid-template-columns:1fr 1fr}.pacote .btn{justify-self:start}
-  .pedido .w{grid-template-columns:minmax(0,1fr)}
-  .flutua{display:inline-flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 0 0 3px var(--preto);transition:opacity .2s,visibility .2s}
-  .flutua.some{opacity:0;visibility:hidden}
-  footer{padding-bottom:92px}
-}
-@media(max-width:760px){
-  body{font-size:16px}
-  .faixa{padding:68px 0}
-  .hero{grid-template-columns:minmax(0,1fr);gap:64px;padding-top:36px;padding-bottom:64px}
-  .hero .intro{font-size:18px;margin:18px 0 26px}
-  .hero .btn{width:100%}
-  .atomo{width:min(82%,330px)}
-  .o1 img{width:50px;left:calc(50% - 25px);top:-30px}.o2 img,.o3 img{width:44px}.o2 img{left:calc(50% - 22px);bottom:-27px}.o3 img{right:-22px;top:calc(50% - 24px)}
-  .quatro{gap:12px;margin-top:32px}
-  .palco{height:290px}.palco img{height:262px;bottom:12px}
-  .dados{padding:14px 14px 18px}.dados h3{font-size:25px;flex-wrap:wrap}.dados kbd{font-size:14px;padding:6px 8px}.dados p{font-size:15px;line-height:1.5}
-  .maga,.par .versao{grid-template-columns:minmax(0,1fr)}
-  .moldura{min-height:0;aspect-ratio:1/.85}
-  .versao .texto,.maga .texto{padding:24px 20px 26px}.versao .btn{width:100%;margin-top:6px}
-  .breve,.duvidas{grid-template-columns:minmax(0,1fr)}
-  .pacote{grid-template-columns:minmax(0,1fr);gap:12px}.pacote .btn{width:100%;margin-top:6px}
-  .ganhos{grid-template-columns:minmax(0,1fr);gap:26px}
-  .passos .passo:not(.atual){display:none}
-  .passos .conta{display:block;font-weight:600;font-size:15px;margin-bottom:20px}
-  .conta i{display:block;height:6px;border-radius:3px;margin-top:10px;background:linear-gradient(var(--ouro),var(--ouro)) 0/var(--p,20%) 100% no-repeat var(--linha)}
-  .passos .andar{display:flex;gap:10px}.andar .btn{flex:1}
-  .btn.zap{width:100%}.nota{margin-bottom:22px}
-  legend:focus,.rot:focus{outline:none}
-  .canal{padding:92px 0}
-}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
-</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23070707'/%3E%3Cg fill='none' stroke='%23FFC02E' stroke-width='4'%3E%3Cellipse cx='32' cy='32' rx='10' ry='26'/%3E%3Cellipse cx='32' cy='32' rx='10' ry='26' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='10' ry='26' transform='rotate(120 32 32)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header>
-  <div class="w topo">
-    <a class="marca" href="#conteudo"><img src="arquivos/v-cab-atomic.webp" width="333" height="400" alt="">ATOMIC VERSÕES</a>
-    <nav id="nav" aria-label="Principal"><a href="#versoes">Versões</a><a href="#pacotes">Pacotes</a><a href="#duvidas">Dúvidas</a><a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Canal</a></nav>
-    <a class="btn ouro" href="#pedido">Peça o seu ZIP</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  </div>
-</header>
+<header id="cabecalho"></header>
+<noscript><p class="w" style="padding:24px 20px">Ative o JavaScript para ver o catálogo, ou chame no <a href="https://wa.me/5598984699461">WhatsApp</a>.</p></noscript>
 
 <main id="conteudo">
-  <section class="w hero" id="topo">
-    <div>
-      <h1>Seu bot de WhatsApp, entregue em ZIP. <span>O arquivo é seu.</span></h1>
-      <p class="intro">Escolha uma versão da Atomic ou encomende a sua. Você recebe a pasta completa, com código aberto e menu no seu nome.</p>
-      <div class="acoes"><a class="btn ouro" href="#pedido">Peça o seu ZIP</a><a class="btn" href="#versoes">Ver as versões</a></div>
+  <section class="hero" id="topo">
+    <picture class="hero-arte"><source media="(max-width:760px)" srcset="arquivos/v-hero-cel.webp"><img src="arquivos/v-hero.webp" width="1632" height="750" fetchpriority="high" alt="Atomic, de cabelo prateado e olhos vermelhos, com um átomo dourado brilhando atrás"></picture>
+    <canvas id="particulas" aria-hidden="true"></canvas>
+    <div class="w hero-in">
+      <h1>Seu próximo bot <em>começa aqui.</em></h1>
+      <p class="intro">Escolha uma versão pronta ou monte uma experiência com a identidade do seu grupo.</p>
+      <div class="acoes"><a class="btn ouro" href="#versoes">Explorar versões</a><a class="btn" href="#pedido" data-bot="Personalizado">Criar meu bot</a></div>
     </div>
-    <div class="atomo" aria-hidden="true">
-      <div class="orbita o1"><img src="arquivos/v-cab-nova.webp" width="266" height="320" alt=""></div>
-      <div class="orbita o2"><img src="arquivos/v-cab-itria.webp" width="263" height="320" alt=""></div>
-      <div class="orbita o3"><img src="arquivos/v-cab-niquel.webp" width="373" height="400" alt=""></div>
-      <img class="nucleo" src="arquivos/v-cab-atomic.webp" width="333" height="400" alt="">
-    </div>
+  </section>
+  <div class="w"><ul class="fatos" id="fatos"></ul></div>
+
+  <section class="faixa w" id="versoes">
+    <h2>Conheça as versões</h2>
+    <p class="intro">Cada bot tem visual, personalidade e comandos próprios. Todos vêm completos no ZIP.</p>
+    <div class="catalogo" id="catalogo"></div>
+    <div class="breve surge"><p>Em produção no laboratório</p><div id="producao"></div></div>
   </section>
 
   <section class="faixa irmas" id="irmas">
@@ -227,242 +43,64 @@ footer a{color:var(--cinza);padding:10px 0}
       <p class="intro">Cada irmã cuida de uma parte do grupo e responde pelo próprio prefixo. Elas podem rodar juntas no mesmo número.</p>
       <div class="quatro">
         <article class="irma" style="--c:var(--atomic)">
-          <div class="palco"><img class="sil" src="arquivos/v-sil-atomic.webp" width="349" height="900" loading="lazy" alt=""><img class="cor" src="arquivos/p-atomic.webp" width="349" height="900" loading="lazy" alt="Atomic, cabelo prateado e jaqueta preta com dourado"></div>
+          <div class="palco"><img class="sil" src="arquivos/v-sil-atomic.webp" width="349" height="900" loading="lazy" alt=""><img class="colorida" src="arquivos/p-atomic.webp" width="349" height="900" loading="lazy" alt="Atomic, cabelo prateado e jaqueta preta com dourado"></div>
           <div class="dados"><h3>ATOMIC <kbd>prefixo .</kbd></h3><p>A mais velha. Moderação, IA, figurinhas e downloads.</p></div>
         </article>
         <article class="irma" style="--c:var(--nova)">
-          <div class="palco"><img class="sil" src="arquivos/v-sil-nova.webp" width="349" height="900" loading="lazy" alt=""><img class="cor" src="arquivos/p-azul.webp" width="349" height="900" loading="lazy" alt="Nova, cabelo azul e jaleco branco, acenando"></div>
+          <div class="palco"><img class="sil" src="arquivos/v-sil-nova.webp" width="349" height="900" loading="lazy" alt=""><img class="colorida" src="arquivos/p-azul.webp" width="349" height="900" loading="lazy" alt="Nova, cabelo azul e jaleco branco, acenando"></div>
           <div class="dados"><h3>NOVA <kbd>prefixo !</kbd></h3><p>A caçula química. RPG, pet, clãs e tarô.</p></div>
         </article>
         <article class="irma" style="--c:var(--itria)">
-          <div class="palco"><img class="sil" src="arquivos/v-sil-itria.webp" width="439" height="900" loading="lazy" alt=""><img class="cor" src="arquivos/p-ametista.webp" width="349" height="900" loading="lazy" alt="Ítria, cabelo roxo comprido e jaleco branco, segurando um pote"></div>
+          <div class="palco"><img class="sil" src="arquivos/v-sil-itria.webp" width="439" height="900" loading="lazy" alt=""><img class="colorida" src="arquivos/p-ametista.webp" width="349" height="900" loading="lazy" alt="Ítria, cabelo roxo comprido e jaleco branco, segurando um pote"></div>
           <div class="dados"><h3>ÍTRIA <kbd>prefixo #</kbd></h3><p>A colecionadora. Cartas, títulos e biblioteca.</p></div>
         </article>
         <article class="irma" style="--c:var(--niquel)">
-          <div class="palco"><img class="sil" src="arquivos/v-sil-niquel.webp" width="349" height="900" loading="lazy" alt=""><img class="cor" src="arquivos/p-grupo.webp" width="349" height="900" loading="lazy" alt="Níquel, cabelo preto preso e jaqueta escura, sorrindo"></div>
+          <div class="palco"><img class="sil" src="arquivos/v-sil-niquel.webp" width="349" height="900" loading="lazy" alt=""><img class="colorida" src="arquivos/p-grupo.webp" width="349" height="900" loading="lazy" alt="Níquel, cabelo preto preso e jaqueta escura, sorrindo"></div>
           <div class="dados"><h3>NÍQUEL <kbd>prefixo $</kbd></h3><p>A gêmea encrenqueira. Cassino, banco e eventos.</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- VERSÕES: para criar uma nova, copie um <article class="versao"> inteiro e troque arte, textos e data-bot -->
-  <section class="faixa" id="versoes">
-    <div class="w">
-      <h2>Atomic Versões</h2>
-      <p class="intro">As versões da Atomic e os outros bots da Guizh Bots, cada um com visual, personalidade e comandos próprios. Todos vêm completos no ZIP.</p>
-
-      <article class="versao maga">
-        <img class="arte" src="arquivos/v-maga.webp" width="608" height="548" loading="lazy" alt="Atomic Maga com chapéu de bruxa, capa e um cajado com um átomo na ponta">
-        <div class="texto">
-          <span class="novo">Novo</span>
-          <h3>ATOMIC MAGA</h3>
-          <p>Chapéu, cajado e grimório. Chama todo mundo de aprendiz e tem 16 comandos de magia: feitiço, poção, profecia, tarô, runa, duelo mágico, varinha e casa da escola de magia.</p>
-          <p class="mono">atomic-maga.zip · v1.0<br>Node 22+ · Termux ou VPS</p>
-          <a class="btn ouro" href="#pedido" data-bot="Atomic Maga">Quero a Maga</a>
-        </div>
-      </article>
-
-      <div class="par">
-        <article class="versao majestade">
-          <div class="moldura"><img class="arte" src="arquivos/v-majestade.webp" width="512" height="490" loading="lazy" alt="Pintura de uma coroa de ouro com pedras azuis sobre fundo vermelho"></div>
-          <div class="texto">
-            <h3>MAJESTADE</h3>
-            <p>O rei do seu grupo. Todo membro vira súdito com título de nobreza, paga tributo, ganha honra e pode desafiar o rei num duelo pela coroa. Tem brasão, castelo, justa e masmorra.</p>
-            <p class="mono">majestade-bot.zip · v1.2<br>RPG, cassino e cartas</p>
-            <a class="btn" href="#pedido" data-bot="Majestade">Quero a Majestade</a>
-          </div>
-        </article>
-        <article class="versao treze">
-          <div class="moldura"><img class="arte" src="arquivos/v-treze.webp" width="415" height="490" loading="lazy" alt="Treze, uma boneca de pano com tranças vermelhas e olhos de botão verdes"></div>
-          <div class="texto">
-            <h3>TREZE</h3>
-            <p>O Experimento 1300: uma boneca de pano que ganhou vida no laboratório da Nova. Conta histórias de terror leve, até sozinha, do nada.</p>
-            <p class="mono">treze-bot.zip · v1.0<br>RPG, cassino e cartas</p>
-            <a class="btn" href="#pedido" data-bot="Treze">Quero a Treze</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="breve">
-        <div><p class="mono">Em produção</p><h3>ATOMIC ESTELAR</h3><p>Galáxia no cabelo, constelação do seu signo e a estação espacial ao vivo.</p></div>
-        <div><p class="mono">Em produção</p><h3>ATOMIC VIRTUAL</h3><p>Neon, glitch e menu com cara de terminal. Chama todo mundo de usuário.</p></div>
-        <div><p class="mono">Quer saber antes?</p><p>As próximas saem primeiro no <a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">canal da Guizh Bots</a>.</p></div>
-      </div>
-    </div>
+  <section class="faixa w" id="pacotes">
+    <h2>Compare e escolha o pacote</h2>
+    <p class="intro">Uma versão, várias juntas ou um bot feito do zero. O valor é fechado antes de começar.</p>
+    <div class="planos" id="planos"></div>
   </section>
 
-  <section class="faixa irmas" id="pacotes">
-    <div class="w">
-      <h2>Três formas de comprar.</h2>
-      <div class="pacotes">
-        <div class="pacote"><div><h3>ZIP Personalizado</h3><p class="valor">Sob orçamento</p></div><p>Você descreve o grupo e as funções. A gente monta a base, o menu e a identidade, com nome, textos e versão da Atomic que você quiser. Prazo e valor fechados antes de começar.</p><a class="btn ouro" href="#pedido" data-bot="Personalizado">Peça o seu</a></div>
-        <div class="pacote"><div><h3>Base Pronta</h3><p class="valor">A partir de R$ 49</p></div><p>Uma versão já testada, pronta pra configurar. Entrega em até 24 horas, tutorial de instalação grifado no ZIP e 7 dias de suporte.</p><a class="btn" href="#versoes">Ver versões</a></div>
-        <div class="pacote"><div><h3>Manutenção e ajuste</h3><p class="valor">Sob orçamento</p></div><p>Pra quem já tem um bot que quebrou, ficou velho ou precisa de função nova. Você recebe o ZIP corrigido e a lista do que mudou. Se não valer o conserto, a gente avisa.</p><a class="btn" href="https://wa.me/5598984699461?text=Ol%C3%A1!%20Preciso%20de%20manuten%C3%A7%C3%A3o%20no%20meu%20bot.%20O%20que%20acontece%3A%20" target="_blank" rel="noopener">Enviar meu caso</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa">
-    <div class="w">
-      <h2>O que muda quando o arquivo é seu.</h2>
-      <ul class="ganhos">
-        <li style="--c:var(--atomic)"><strong>Troque de hospedagem quando quiser.</strong><span>A pasta vai com você.</span></li>
-        <li style="--c:var(--nova)"><strong>Mude o menu sem abrir chamado.</strong><span>Os textos ficam num arquivo de configuração.</span></li>
-        <li style="--c:var(--itria)"><strong>Guarde uma cópia.</strong><span>Se um ajuste der errado, volte pra versão anterior.</span></li>
-        <li style="--c:var(--niquel)"><strong>Ritmo de envio controlado.</strong><span>O bot espaça as mensagens pra diminuir o risco de bloqueio.</span></li>
-      </ul>
-    </div>
+  <section class="w" style="padding-bottom:92px">
+    <h2>O que muda quando o arquivo é seu</h2>
+    <ul class="ganhos">
+      <li style="--c:var(--atomic)"><strong>Troque de hospedagem quando quiser.</strong><span>A pasta vai com você.</span></li>
+      <li style="--c:var(--nova)"><strong>Mude o menu sem abrir chamado.</strong><span>Os textos ficam num arquivo de configuração.</span></li>
+      <li style="--c:var(--itria)"><strong>Guarde uma cópia.</strong><span>Se um ajuste der errado, volte pra versão anterior.</span></li>
+      <li style="--c:var(--niquel)"><strong>Ritmo de envio controlado.</strong><span>O bot espaça as mensagens pra diminuir o risco de bloqueio.</span></li>
+    </ul>
   </section>
 
   <section class="faixa pedido" id="pedido">
     <div class="w">
-      <div>
-        <h2>Peça o seu ZIP.</h2>
-        <p class="intro">Responda rapidinho. O pedido abre no WhatsApp já escrito, e você revisa antes de enviar.</p>
-      </div>
-      <form class="ficha" id="form">
-        <div class="conta" id="conta"><span></span><i></i></div>
-        <fieldset class="passo"><legend>Qual bot você quer?</legend><div class="ops" data-ops="bot" data-tipo="radio">Personalizado|Atomic Maga|Majestade|Treze</div></fieldset>
-        <fieldset class="passo" id="quais" hidden><legend>Quais irmãs vão junto?</legend><div class="ops" data-ops="irmas" data-tipo="checkbox">Atomic|Nova|Ítria|Níquel</div></fieldset>
-        <fieldset class="passo"><legend>O que não pode faltar?</legend><input type="text" name="funcoes" maxlength="300" aria-label="O que não pode faltar" placeholder="Ex.: boas-vindas, figurinhas, meu nome no menu"></fieldset>
-        <fieldset class="passo"><legend>Onde vai rodar?</legend><div class="ops" data-ops="onde" data-tipo="radio">Celular (Termux)|VPS|Não sei</div></fieldset>
-        <fieldset class="passo"><legend>Pra quando?</legend><div class="ops" data-ops="prazo" data-tipo="radio">Sem pressa|Esta semana|Tenho uma data</div><input type="text" name="data" id="data" maxlength="40" aria-label="Qual data?" placeholder="Qual data?" hidden></fieldset>
-        <div class="passo"><span class="rot">Sua mensagem</span><p class="previa" id="previa"></p>
-          <a class="btn zap" id="enviar" href="https://wa.me/5598984699461?text=Ol%C3%A1!%20Quero%20um%20ZIP." target="_blank" rel="noopener">Abrir pedido no WhatsApp</a>
-          <p class="nota">Enviar o pedido não gera cobrança.</p></div>
-        <div class="andar"><button class="btn" type="button" id="volta">Voltar</button><button class="btn ouro" type="button" id="segue">Próximo</button></div>
-      </form>
+      <div><h2>Solicite o seu ZIP</h2><p class="intro">Responda rapidinho. O pedido abre no WhatsApp já escrito, e você revisa antes de enviar.</p></div>
+      <form class="form" id="form"></form>
     </div>
   </section>
 
-  <section class="faixa" id="duvidas">
-    <div class="w duvidas">
-      <h2>Dúvidas</h2>
-      <div>
-        <details open><summary>Preciso saber programar?</summary><p>Pra instalar, não: o tutorial mostra cada passo, com as partes importantes grifadas. Pra mudar funções, ajuda saber o básico.</p></details>
-        <details><summary>O que vem no ZIP?</summary><p>O código do bot, as artes do menu, o arquivo de configuração e o tutorial de instalação.</p></details>
-        <details><summary>Roda no celular?</summary><p>Roda no Termux (Android) ou numa VPS. O bot fica ligado enquanto o aparelho estiver ligado e conectado.</p></details>
-        <details><summary>Meu número pode ser bloqueado?</summary><p>Pode. O WhatsApp restringe automação não oficial e envio em massa. Use um chip só pro bot e não mande mensagem pra quem não pediu.</p></details>
-        <details><summary>E quando o WhatsApp mudar?</summary><p>Mudanças no aplicativo podem quebrar funções. Dentro do prazo de suporte, a gente corrige. Depois, vira manutenção com preço combinado.</p></details>
-        <details><summary>Posso revender?</summary><p>Só com a revenda escrita no pedido. Avise antes de comprar.</p></details>
-      </div>
-    </div>
+  <section class="faixa w duas" id="duvidas">
+    <div><h2>Dúvidas</h2><p class="intro">Instalação, configuração e atualização têm passo a passo na central de ajuda.</p><div class="acoes"><a class="btn" href="ajuda.html">Abrir central de ajuda</a></div></div>
+    <div id="perguntas"></div>
   </section>
 
-  <section class="canal" id="canal">
+  <section class="canal">
     <img src="arquivos/v-espiral.webp" width="1600" height="900" loading="lazy" alt="">
-    <div class="w">
-      <h2>As próximas saem primeiro no canal.</h2>
-      <p>Versão nova e aviso de atualização, direto no WhatsApp.</p>
-      <a class="btn ouro" href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Seguir o canal</a>
-    </div>
+    <div class="w"><h2>As próximas saem primeiro no canal</h2><p>Versão nova e aviso de atualização, direto no WhatsApp.</p><a class="btn ouro" id="canal-link" href="#" target="_blank" rel="noopener">Seguir o canal</a></div>
   </section>
+  <a class="btn ouro flutua some" id="flutua" href="#pedido">Solicitar ZIP</a>
 </main>
 
-<a class="btn ouro flutua some" id="flutua" href="#pedido">Pedir ZIP</a>
-
-<footer><div class="w">
-  <span>Atomic Versões, uma loja da Guizh Bots. Sem vínculo com o WhatsApp ou a Meta.</span>
-  <a href="https://wa.me/5598984699461" target="_blank" rel="noopener">WhatsApp</a>
-  <a href="https://whatsapp.com/channel/0029Vb9H5brHltY3ySomLd0R" target="_blank" rel="noopener">Canal</a>
-</div></footer>
-
-<script>
-const ZAP = 'https://wa.me/5598984699461?text=';
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-
-// Menu do celular
-const nav = $('#nav'), botaoMenu = $('.menu');
-function menu(aberto) {
-  nav.classList.toggle('aberto', aberto);
-  botaoMenu.setAttribute('aria-expanded', aberto);
-  botaoMenu.textContent = aberto ? 'Fechar' : 'Menu';
-}
-botaoMenu.onclick = () => menu(!nav.classList.contains('aberto'));
-nav.onclick = e => { if (e.target.closest('a')) menu(false); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
-
-// Irmãs: silhueta que se revela em cores (mouse no computador, rolagem no celular)
-const comMouse = matchMedia('(hover:hover) and (pointer:fine)').matches;
-$$('.irma').forEach(c => {
-  if (comMouse) {
-    c.addEventListener('mouseenter', () => c.classList.add('viva'));
-    c.addEventListener('mouseleave', () => c.classList.remove('viva'));
-  } else {
-    c.addEventListener('click', () => c.classList.toggle('viva'));
-    let primeira = true;
-    new IntersectionObserver((v, o) => {
-      if (primeira && v[0].isIntersecting) { primeira = false; o.disconnect(); setTimeout(() => c.classList.add('viva'), 500); }
-    }, { threshold: .8 }).observe(c);
-  }
-});
-
-// Pedido
-const form = $('#form'), celular = matchMedia('(max-width:760px)');
-$$('[data-ops]').forEach(caixa => {
-  const opcoes = caixa.textContent.split('|');
-  caixa.textContent = '';
-  opcoes.forEach(o => {
-    const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
-    i.type = caixa.dataset.tipo; i.name = caixa.dataset.ops; i.value = o; s.textContent = o;
-    l.append(i, s); caixa.append(l);
-  });
-});
-let atual = $('.passo'), espera = 0;
-const passos = () => $$('.passo').filter(p => !p.hidden);
-function mostrarPasso(focar) {
-  const lista = passos(), n = lista.indexOf(atual), fim = n === lista.length - 1;
-  $$('.passo').forEach(p => p.classList.toggle('atual', p === atual));
-  $('#conta span').textContent = fim ? 'Tudo pronto' : `Passo ${n + 1} de ${lista.length - 1}`;
-  $('#conta').style.setProperty('--p', (n + 1) / lista.length * 100 + '%');
-  $('#volta').hidden = n === 0; $('#segue').hidden = fim;
-  if (focar && celular.matches) { const t = atual.querySelector('legend,.rot'); t.tabIndex = -1; t.focus({ preventScroll: true }); }
-}
-function andar(d, focar = true) {
-  clearTimeout(espera);
-  const lista = passos();
-  atual = lista[Math.min(Math.max(lista.indexOf(atual) + d, 0), lista.length - 1)];
-  mostrarPasso(focar);
-}
-function atualizar() {
-  const d = new FormData(form), v = n => (d.get(n) || '').trim(), bot = v('bot');
-  $('#quais').hidden = bot !== 'Personalizado';
-  const temData = v('prazo') === 'Tenho uma data';
-  $('#data').hidden = !temData;
-  const irmas = d.getAll('irmas').join(', ');
-  const texto = [!bot || bot === 'Personalizado' ? 'Olá! Quero um ZIP personalizado.' : `Olá! Quero a ${bot}.`,
-    bot === 'Personalizado' && irmas && 'Irmãs: ' + irmas,
-    'Não pode faltar: ' + (v('funcoes') || 'a combinar'),
-    'Vai rodar em: ' + (v('onde') || 'a combinar'),
-    'Prazo: ' + (temData ? v('data') || 'tenho uma data' : v('prazo') || 'a combinar')].filter(Boolean).join('\n');
-  $('#previa').textContent = texto;
-  $('#enviar').href = ZAP + encodeURIComponent(texto);
-  mostrarPasso();
-}
-form.classList.add('passos');
-form.addEventListener('input', atualizar);
-form.addEventListener('submit', e => { e.preventDefault(); if (celular.matches && !$('#segue').hidden) andar(1); else $('#enviar').click(); });
-$('#segue').onclick = () => andar(1);
-$('#volta').onclick = () => andar(-1);
-// No celular, escolha única avança sozinha
-form.addEventListener('click', e => {
-  if (!celular.matches || e.target.type !== 'radio' || !e.detail || e.target.value === 'Tenho uma data') return;
-  clearTimeout(espera); espera = setTimeout(() => andar(1), 400);
-});
-// Botões das versões já deixam o bot marcado
-$$('[data-bot]').forEach(a => a.addEventListener('click', () => {
-  form.querySelector(`[name=bot][value="${a.dataset.bot}"]`).checked = true;
-  atual = $('.passo'); atualizar(); andar(1, false);
-}));
-atualizar();
-
-// Botão flutuante do celular: some onde já há um botão de pedido
-const naTela = new Set(), vigia = new IntersectionObserver(v => {
-  v.forEach(i => naTela[i.isIntersecting ? 'add' : 'delete'](i.target));
-  $('#flutua').classList.toggle('some', naTela.size > 0);
-}, { rootMargin: '-66px 0px -10% 0px' });
-[$('#topo'), $('#pedido')].forEach(s => vigia.observe(s));
-</script>
+<footer id="rodape"></footer>
+<script src="dados/loja.js"></script>
+<script src="js/componentes.js"></script>
+<script src="js/pedido.js"></script>
+<script src="js/inicio.js"></script>
 </body>
 </html>
